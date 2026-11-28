@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="sidebar">
     <div class="logo">
       <!-- <img
         src="./../../../assets/logo.png"
@@ -13,12 +13,13 @@
       /> -->
       <div v-if="!isCollapse"
            class="sidebar-logo">
-        <img src="@/assets/login/logo.png"
-             style="width: 120px; height: 31px">
+        <img src="@/assets/login/white_logo.png"
+             alt="斗破快送">
       </div>
       <div v-else
            class="sidebar-logo-mini">
-        <img src="@/assets/login/mini-logo.png">
+        <img src="@/assets/login/mini-logo.png"
+             alt="斗破快送">
       </div>
     </div>
     <el-scrollbar wrap-class="scrollbar-wrapper">
@@ -133,30 +134,56 @@ export default class extends Vue {
 </script>
 
 <style lang="scss" scoped>
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0b172a 0%, #10213b 100%);
+}
+
 .logo {
-  text-align: center;
-  background-color: #00c3ff;
-  padding: 15px 0 0;
-  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 88px;
+  height: 88px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+
   img {
     display: inline-block;
   }
 }
-.sidebar-logo-mini {
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
   img {
-    width: 30px;
-    height: 30px;
+    width: 132px;
+    height: auto;
+  }
+}
+.sidebar-logo-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 36px;
+    height: auto;
   }
 }
 .el-scrollbar {
-  height: 100%;
-  background-color: rgb(52, 55, 68);
+  flex: 1;
+  height: auto;
+  background: transparent;
 }
 
 .el-menu {
   border: none;
-  height: calc(95vh - 23px);
+  height: 100%;
   width: 100% !important;
-  padding: 47px 15px 0;
 }
 </style>

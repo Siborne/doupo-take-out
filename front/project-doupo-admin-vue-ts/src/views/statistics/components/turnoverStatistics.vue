@@ -57,14 +57,14 @@ export default class extends Vue {
         axisLabel: {
           //X轴字体颜色
           textStyle: {
-            color: '#666',
+            color: '#64748b',
             fontSize: '12px',
           },
         },
         axisLine: {
           //X轴线颜色
           lineStyle: {
-            color: '#E5E4E4',
+            color: '#e2e8f0',
             width: 1, //x轴线的宽度
           },
         },
@@ -78,7 +78,7 @@ export default class extends Vue {
           //interval: 1000,
           axisLabel: {
             textStyle: {
-              color: '#666',
+              color: '#64748b',
               fontSize: '12px',
             }
             // formatter: "{value} ml",//单位
@@ -95,16 +95,18 @@ export default class extends Vue {
           symbolSize: 10,
           // symbol:"circle", //设置折线点定位实心点
           itemStyle: {
-            normal: {
-              color: '#F29C1B',
-              lineStyle: {
-                color: '#FFD000',
-              },
-            },
-            emphasis: {
+            color: '#2563eb',
+          },
+          lineStyle: {
+            color: '#2563eb',
+            width: 2.5,
+          },
+          emphasis: {
+            scale: true,
+            itemStyle: {
               color: '#fff',
-              borderWidth: 5,
-              borderColor: '#00c3ff',
+              borderWidth: 2,
+              borderColor: '#2563eb',
             },
           },
 

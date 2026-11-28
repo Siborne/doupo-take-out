@@ -1,5 +1,11 @@
 <template>
   <div class="dashboard-container">
+    <div class="page-heading">
+      <div>
+        <h1>订单管理</h1>
+        <p>查看并处理门店订单状态</p>
+      </div>
+    </div>
     <TabChange
       :order-statics="orderStatics"
       :default-activity="defaultActivity"
@@ -8,25 +14,25 @@
     <div class="container" :class="{ hContainer: tableData.length }">
       <!-- 搜索项 -->
       <div class="tableBar">
-        <label style="margin-right: 10px">订单号：</label>
+        <label>订单号：</label>
         <el-input
           v-model="input"
           placeholder="请填写订单号"
-          style="width: 15%"
+          style="width: 190px"
           clearable
           @clear="init(orderStatus)"
           @keyup.enter.native="initFun(orderStatus)"
         />
-        <label style="margin-left: 20px">手机号：</label>
+        <label>手机号：</label>
         <el-input
           v-model="phone"
           placeholder="请填写手机号"
-          style="width: 15%"
+          style="width: 190px"
           clearable
           @clear="init(orderStatus)"
           @keyup.enter.native="initFun(orderStatus)"
         />
-        <label style="margin-left: 20px">下单时间：</label>
+        <label>下单时间：</label>
         <el-date-picker
           v-model="valueTime"
           clearable
@@ -36,7 +42,7 @@
           type="daterange"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-          style="width: 25%; margin-left: 10px"
+          style="width: 300px"
           @clear="init(orderStatus)"
         />
         <el-button class="normal-btn continue" @click="init(orderStatus, true)">
@@ -833,22 +839,22 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .dashboard {
   &-container {
-    margin: 30px;
+    margin: 24px;
     // height: 100%;
     min-height: 700px;
     .container {
-      background: #fff;
       position: relative;
       z-index: 1;
-      padding: 30px 28px;
-      border-radius: 4px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       // min-height: 650px;
       height: calc(100% - 55px);
 
       .tableBar {
-        // display: flex;
-        margin-bottom: 20px;
-        justify-content: space-between;
+        margin-bottom: 18px;
 
         .tableLab {
           span {
@@ -864,19 +870,27 @@ export default class extends Vue {
 
       .tableBox {
         width: 100%;
-        border: 1px solid $gray-5;
-        border-bottom: 0;
+        border: 0;
+        border-radius: 12px;
+        overflow: hidden;
       }
 
       .pageList {
         text-align: center;
-        margin-top: 30px;
+        margin-top: 24px;
       }
-      //查询黑色按钮样式
       .normal-btn {
-        background: #333333;
-        color: white;
+        color: #ffffff;
+        background: $primary;
+        border-color: $primary;
         margin-left: 20px;
+
+        &:hover,
+        &:focus {
+          color: #ffffff;
+          background: $primary-hover;
+          border-color: $primary-hover;
+        }
       }
     }
     .hContainer {
@@ -897,7 +911,7 @@ export default class extends Vue {
     line-height: 20px;
     font-size: 14px;
     font-weight: 400;
-    color: #666666;
+    color: $gray-2;
     text-align: left;
     margin-bottom: 14px;
     &:last-child {
@@ -906,18 +920,18 @@ export default class extends Vue {
     label {
       width: 100px;
       display: inline-block;
-      color: #666;
+      color: $gray-2;
     }
     .des {
       flex: 1;
-      color: #333333;
+      color: $gray-1;
     }
   }
 }
 
 .order-top {
   // height: 80px;
-  border-bottom: 1px solid #e7e6e6;
+  border-bottom: 1px solid $gray-6;
   padding-bottom: 26px;
   padding-left: 22px;
   padding-right: 22px;
@@ -928,25 +942,25 @@ export default class extends Vue {
   .order-status {
     width: 57.25px;
     height: 27px;
-    background: #333333;
+    background: $primary;
     border-radius: 13.5px;
-    color: white;
+    color: #ffffff;
     margin-left: 19px;
     text-align: center;
     line-height: 27px;
   }
   .status3 {
-    background: #f56c6c;
+    background: $pink;
   }
   p {
-    color: #333;
+    color: $text;
     label {
-      color: #666;
+      color: $gray-2;
     }
   }
   .order-num {
     font-size: 16px;
-    color: #2a2929;
+    color: $gray-1;
     font-weight: bold;
     display: inline-block;
   }
@@ -955,11 +969,11 @@ export default class extends Vue {
 .order-middle {
   .user-info {
     min-height: 140px;
-    background: #fbfbfa;
+    background: #f8fafc;
     margin-top: 23px;
 
     padding: 20px 43px;
-    color: #333;
+    color: $text;
     .user-info-box {
       min-height: 55px;
       display: flex;
@@ -979,7 +993,7 @@ export default class extends Vue {
       }
       label {
         margin-right: 17px;
-        color: #666;
+        color: $gray-2;
       }
 
       .user-address {
@@ -993,9 +1007,9 @@ export default class extends Vue {
     .user-remark {
       min-height: 43px;
       line-height: 43px;
-      background: #fffbf0;
-      border: 1px solid #fbe396;
-      border-radius: 4px;
+      background: $primary-soft;
+      border: 1px solid $primary-border;
+      border-radius: 10px;
       margin-top: 10px;
       padding: 6px;
       display: flex;
@@ -1004,29 +1018,29 @@ export default class extends Vue {
         display: inline-block;
         min-width: 53px;
         height: 32px;
-        background: #fbe396;
-        border-radius: 4px;
+        background: $primary-soft-2;
+        border-radius: 8px;
         text-align: center;
         line-height: 32px;
-        color: #333;
+        color: $primary;
         margin-right: 30px;
         // padding: 12px 6px;
       }
       span {
-        color: #f2a402;
+        color: $primary;
         line-height: 1.15;
       }
     }
     .orderCancel {
       background: #ffffff;
-      border: 1px solid #b6b6b6;
+      border: 1px solid $gray-4;
 
       div {
         padding: 0 10px;
-        background-color: #e5e4e4;
+        background-color: $gray-6;
       }
       span {
-        color: #f56c6c;
+        color: $pink;
       }
     }
   }
@@ -1035,9 +1049,9 @@ export default class extends Vue {
     display: flex;
     flex-wrap: wrap;
     padding: 20px 40px;
-    border-bottom: 1px solid #e7e6e6;
+    border-bottom: 1px solid $gray-6;
     .dish-label {
-      color: #666;
+      color: $gray-2;
     }
     .dish-list {
       flex: 80%;
@@ -1046,7 +1060,7 @@ export default class extends Vue {
       .dish-item {
         flex: 50%;
         margin-bottom: 14px;
-        color: #333;
+        color: $text;
         .dish-num {
         }
         .dish-item-box {
@@ -1063,12 +1077,12 @@ export default class extends Vue {
       padding-left: 92px;
       margin-top: 10px;
       label {
-        color: #333333;
+        color: $gray-1;
         font-weight: bold;
         margin-right: 5px;
       }
       span {
-        color: #f56c6c;
+        color: $pink;
       }
     }
   }
@@ -1081,14 +1095,14 @@ export default class extends Vue {
     padding: 20px 40px;
     padding-bottom: 0px;
     .amount-label {
-      color: #666;
+      color: $gray-2;
       margin-right: 65px;
     }
     .amount-list {
       flex: 80%;
       display: flex;
       flex-wrap: wrap;
-      color: #333;
+      color: $text;
       // height: 65px;
       .dish-amount,
       .package-amount,
@@ -1115,7 +1129,7 @@ export default class extends Vue {
           margin-right: 24px;
         }
         .amount-price {
-          color: #f56c6c;
+          color: $pink;
         }
       }
       .send-amount {
@@ -1194,7 +1208,7 @@ export default class extends Vue {
     margin-left: 40px;
   }
   .el-checkbox__label {
-    color: #333333 !important;
+    color: $gray-1 !important;
   }
 }
 .empty-box {

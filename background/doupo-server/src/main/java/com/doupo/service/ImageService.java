@@ -1,0 +1,17 @@
+package com.doupo.service;
+
+import com.doupo.entity.Image;
+import org.springframework.web.multipart.MultipartFile;
+
+public interface ImageService {
+
+    /**
+     * 上传图片并返回访问地址
+     */
+    String upload(MultipartFile file);
+
+    /**
+     * 根据id查询图片
+     */
+    Image getById(Long id);
+}

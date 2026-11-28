@@ -708,7 +708,7 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .dashboard {
   &-container {
-    margin: 30px;
+    margin: 24px;
     .headBut {
       span {
         cursor: pointer;
@@ -728,10 +728,12 @@ export default class extends Vue {
       z-index: 1;
       padding: 15px 28px;
       margin-bottom: 30px;
-      border-radius: 4px;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       .tit {
         line-height: 40px;
-        color: $mine;
+        color: $gray-2;
       }
       .dataSelect {
         display: flex;
@@ -741,22 +743,24 @@ export default class extends Vue {
           span:first-child {
             margin-right: 10px;
             cursor: pointer;
+            color: $primary;
           }
           span:last-child {
             margin-left: 10px;
             cursor: pointer;
+            color: $primary;
           }
         }
       }
       .but {
-        background: $mine;
+        background: $primary;
         cursor: pointer;
         display: inline-block;
         color: #fff;
         padding: 0px 20px;
         line-height: 30px;
         height: 30px;
-        border-radius: 4px;
+        border-radius: 8px;
         font-size: 14px;
       }
     }
@@ -764,9 +768,11 @@ export default class extends Vue {
       background: #fff;
       position: relative;
       z-index: 1;
-      padding: 30px 28px;
-      border-radius: 4px;
-      margin-bottom: 30px;
+      padding: 24px;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
       .topDataBox {
         display: flex;
         margin-bottom: 15px;
@@ -787,7 +793,7 @@ export default class extends Vue {
           display: flex;
           padding: 15px;
           flex: 1;
-          border-radius: 5px;
+          border-radius: 12px;
           color: #fff;
           .item {
             div:nth-child(2) {
@@ -799,24 +805,27 @@ export default class extends Vue {
         .nowData {
           background: linear-gradient(
             63deg,
-            rgba(85, 169, 255, 1) 24%,
-            rgba(55, 154, 255, 1) 100%
+            rgba(59, 130, 246, 1) 24%,
+            rgba(37, 99, 235, 1) 100%
           );
+          box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
         }
         .noData {
           background: linear-gradient(
             63deg,
-            rgba(255, 168, 104, 1) 33%,
-            rgba(255, 144, 61, 1) 100%
+            rgba(96, 165, 250, 1) 33%,
+            rgba(29, 78, 216, 1) 100%
           );
+          box-shadow: 0 10px 22px rgba(29, 78, 216, 0.18);
         }
         .employee {
           margin-right: 0;
           background: linear-gradient(
             121deg,
-            rgba(255, 136, 136, 1) 24%,
-            rgba(245, 108, 108, 1) 100%
+            rgba(30, 64, 175, 1) 24%,
+            rgba(15, 23, 42, 1) 100%
           );
+          box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
         }
       }
       .chartBox {
@@ -834,7 +843,7 @@ export default class extends Vue {
             display: flex;
             line-height: 45px;
             padding: 0 20px;
-            border-bottom: solid 1px #f0f1f4;
+            border-bottom: solid 1px $gray-5;
             span {
               flex: 1;
               text-align: center;
@@ -844,8 +853,8 @@ export default class extends Vue {
             }
           }
           .topLab {
-            background: #f0f1f4;
-            border-radius: 4px;
+            background: $gray-5;
+            border-radius: 8px;
           }
         }
       }
@@ -859,11 +868,11 @@ export default class extends Vue {
       span {
         display: inline-block;
         padding: 4px 10px;
-        border-radius: 4px;
+        border-radius: 7px;
         cursor: pointer;
       }
       .butAct {
-        background: #3a9bff;
+        background: $primary;
         color: #fff;
       }
     }

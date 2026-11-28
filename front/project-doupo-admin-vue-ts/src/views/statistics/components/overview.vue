@@ -5,7 +5,7 @@
       <ul>
         <li>
           <p class="tit">营业额</p>
-          <p class="num">{{ overviewData.turnover }}</p>
+          <p class="num">{{ Number(overviewData.turnover || 0).toFixed(2) }}</p>
           <p class="tip">
             同比增长<span v-if="overviewData.turnoverGrowth">
               <span

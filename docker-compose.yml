@@ -1,0 +1,95 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: doupo-mysql
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: doupo123456
+      MYSQL_DATABASE: doupo_take_out
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --skip-character-set-client-handshake
+    ports:
+      - "3307:3306"
+    volumes:
+      - doupo-mysql-data:/var/lib/mysql
+      - ./database/doupo.sql:/docker-entrypoint-initdb.d/01-doupo.sql:ro
+      - ./deploy/mysql/02-admin-password.sql:/docker-entrypoint-initdb.d/02-admin-password.sql:ro
+      - ./deploy/mysql/03-image-table.sql:/docker-entrypoint-initdb.d/03-image-table.sql:ro
+      - ./deploy/mysql/04-demo-data.sql:/docker-entrypoint-initdb.d/04-demo-data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pdoupo123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  redis:
+    image: redis:7-alpine
+    container_name: doupo-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "doupo123456"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - doupo-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "doupo123456", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./background
+      dockerfile: Dockerfile
+    image: doupo-take-out-backend:local
+    container_name: doupo-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      DOUPO_CORS_ALLOWED_ORIGIN_PATTERNS: "http://localhost:[*],http://127.0.0.1:[*]"
+
+      DOUPO_DATASOURCE_HOST: mysql
+      DOUPO_DATASOURCE_PORT: "3306"
+      DOUPO_DATASOURCE_DATABASE: doupo_take_out
+      DOUPO_DATASOURCE_USERNAME: root
+      DOUPO_DATASOURCE_PASSWORD: doupo123456
+      DOUPO_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
+
+      DOUPO_REDIS_HOST: redis
+      DOUPO_REDIS_PORT: "6379"
+      DOUPO_REDIS_PASSWORD: doupo123456
+      DOUPO_REDIS_DATABASE: "0"
+
+      DOUPO_ALIOSS_ENDPOINT: oss-cn-hangzhou.aliyuncs.com
+      DOUPO_ALIOSS_ACCESS_KEY_ID: local-dev
+      DOUPO_ALIOSS_ACCESS_KEY_SECRET: local-dev
+      DOUPO_ALIOSS_BUCKET_NAME: local-dev
+
+      DOUPO_WECHAT_APPID: local-dev
+      DOUPO_WECHAT_SECRET: local-dev
+      DOUPO_WECHAT_MCHID: local-dev
+      DOUPO_WECHAT_MCH_SERIAL_NO: local-dev
+      DOUPO_WECHAT_PRIVATE_KEY_FILE_PATH: /tmp/wechat-private-key.pem
+      DOUPO_WECHAT_API_V3_KEY: local-dev
+      DOUPO_WECHAT_WE_CHAT_PAY_CERT_FILE_PATH: /tmp/wechat-pay-cert.pem
+      DOUPO_WECHAT_NOTIFY_URL: http://localhost:8080/notify/pay
+      DOUPO_WECHAT_REFUND_NOTIFY_URL: http://localhost:8080/notify/refund
+
+      DOUPO_SHOP_ADDRESS: 北京市
+      DOUPO_BAIDU_AK: local-dev
+
+volumes:
+  doupo-mysql-data:
+  doupo-redis-data:

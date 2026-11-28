@@ -74,19 +74,30 @@ export default class extends Vue {
 <style lang="scss">
 .tab-change {
   display: flex;
-  border-radius: 4px;
+  gap: 8px;
   margin-bottom: 20px;
 
   .tab-item {
-    width: 120px;
-    height: 40px;
+    width: auto;
+    min-width: 104px;
+    height: 42px;
+    padding: 0 18px;
     text-align: center;
     line-height: 40px;
-    color: #333;
-    border: 1px solid #e5e4e4;
-    background-color: white;
-    border-left: none;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
     cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      color: $primary;
+      border-color: $primary-border;
+      background: $primary-soft;
+    }
+
     .special-item {
       .el-badge__content {
         width: 20px;
@@ -95,7 +106,7 @@ export default class extends Vue {
     }
     .item {
       .el-badge__content {
-        background-color: #fd3333 !important;
+        background-color: $pink !important;
         line-height: 18px;
         height: auto;
         min-width: 18px;
@@ -109,11 +120,11 @@ export default class extends Vue {
     }
   }
   .active {
-    background-color: #00c3ff;
-    font-weight: bold;
-  }
-  .tab-item:first-child {
-    border-left: 1px solid #e5e4e4;
+    color: #ffffff;
+    border-color: $primary;
+    background-color: $primary;
+    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
   }
 }
 </style>

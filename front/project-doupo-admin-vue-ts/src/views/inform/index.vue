@@ -1,5 +1,11 @@
 <template>
   <div class="dashboard-container">
+    <div class="page-heading">
+      <div>
+        <h1>消息中心</h1>
+        <p>查看订单提醒与门店通知</p>
+      </div>
+    </div>
     <div class="informBox">
       <ul class="conTab">
         <li
@@ -369,20 +375,23 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .dashboard {
   &-container {
-    margin: 30px;
+    margin: 24px;
+
     .container {
-      background: #fff;
       position: relative;
       z-index: 1;
-      padding: 0 30px;
-      border-radius: 4px;
+      padding: 0 24px;
+      background: #fff;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       // min-height: 650px;
       height: calc(100% - 55px);
       overflow: hidden;
       &.newBox {
         // padding:0;
         .pageList {
-          border-top: 1px solid #f3f4f7;
+          border-top: 1px solid $gray-5;
           padding: 40px;
           margin-top: 0;
         }

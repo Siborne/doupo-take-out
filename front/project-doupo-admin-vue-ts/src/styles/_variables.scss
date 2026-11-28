@@ -1,35 +1,45 @@
 /* Variables */
 
+// Brand palette
+$primary: #2563eb;
+$primary-hover: #1d4ed8;
+$primary-active: #1e40af;
+$primary-light: #60a5fa;
+$primary-soft: #eff6ff;
+$primary-soft-2: #dbeafe;
+$primary-border: #bfdbfe;
+
 // Base color
-$mine:#00c3ff;
-$loginBg: #FFCFAC;
-$blue:#2892E5;
-$green: #1DC779;
-$yellow:#FFB302;
-$pink: #F56C6C;
-$block:#000;
-$gray-1: #20232A;
-$gray-2: #818693;
-$gray-3: #BAC0CD;
-$gray-4: #D8DDE3;
-$gray-5: #F3F4F7;
-$gray-6: #EBEEF5;
-$bgColor: #FAFAFB;
+$mine: $primary-light;
+$loginBg: #eaf2ff;
+$blue: $primary;
+$green: #16a34a;
+$yellow: $primary; // Legacy alias kept for older views.
+$pink: #ef4444;
+$block: #0f172a;
+$gray-1: #0f172a;
+$gray-2: #64748b;
+$gray-3: #94a3b8;
+$gray-4: #cbd5e1;
+$gray-5: #eef2f7;
+$gray-6: #e2e8f0;
+$bgColor: #f4f7fb;
 $white: #fff;
+$text: #334155;
 
 // Sidebar
-$sideBarWidth: 190px;
-$subMenuBg:#272A36;
-$subMenuHover:#272A36;
-$subMenuActiveText:#f4f4f5;
-$menuBg:#343744;
-$menuText:#bfcbd9;
-$menuActiveText:$mine; //Also see settings.sidebarTextTheme
+$sideBarWidth: 224px;
+$subMenuBg: #0f1c33;
+$subMenuHover: #172b4d;
+$subMenuActiveText: #ffffff;
+$menuBg: #0f1c33;
+$menuText: #a9b8d0;
+$menuActiveText: #ffffff; //Also see settings.sidebarTextTheme
 
 // Login page
-$lightGray: #080808;
-$darkGray:#889aa4;
-$loginCursorColor: #080808;
+$lightGray: #0f172a;
+$darkGray: #64748b;
+$loginCursorColor: #0f172a;
 
 // The :export directive is the magic sauce for webpack
 // https://mattferderer.com/use-sass-variables-in-typescript-and-javascript
@@ -40,26 +50,26 @@ $loginCursorColor: #080808;
 }
 
 .avatar-uploader .el-upload{
-  // border: dashed 2px #D8DDE3 !important;
-  border-radius: 4px !important;
-  background: #FCFCFC;
+  border: 1px dashed $gray-4 !important;
+  border-radius: 12px !important;
+  background: #f8fafc;
 }
 .avatar-uploader .avatar-uploader-icon{
-  background: #FCFCFC;
+  background: #f8fafc;
 }
 .avatar-uploader .el-icon-plus:before{
   content: '上传图片' !important;
   font-size: 12px;
-  color:#000;
+  color: $gray-2;
 }
 
 
 // 弹框样式处理
 .el-dialog{
-  border-radius: 8px;
+  border-radius: 16px;
 }
 .el-dialog__header{
-  background: #FBFBFA;
-  border-radius: 8px 8px 0 0;
+  background: #f8fafc;
+  border-radius: 16px 16px 0 0;
   border: none;
 }

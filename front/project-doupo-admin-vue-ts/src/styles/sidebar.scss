@@ -1,81 +1,77 @@
 .sidebar-container {
+  background: linear-gradient(180deg, #0b172a 0%, #10213b 100%);
+
+  .el-scrollbar {
+    background: transparent;
+  }
+
   .el-menu {
     border: none;
     height: 100%;
     width: 100% !important;
+    padding: 16px 14px 24px;
+    background: transparent !important;
 
-    .el-menu-item {
-      color: #aeb5c4;
-      height: 42px;
-      line-height: 38px;
-      padding: 0 0 0 17px !important;
-      margin: 0 0 20px 0;
+    .el-menu-item,
+    .el-submenu__title {
+      height: 48px;
+      line-height: 48px;
+      margin: 0 0 6px;
+      padding: 0 16px !important;
+      border-radius: 10px;
+      color: $menuText !important;
+      background: transparent !important;
+      transition: color 0.2s ease, background-color 0.2s ease;
 
-      // border-radius: 0 21px 21px 0 !important;
+      i,
+      span {
+        color: inherit !important;
+      }
+
       &:hover {
         color: #ffffff !important;
-        background: #4D4D4D !important;
-        border-radius: 4px;
-
-        span {
-          color: #ffffff !important;
-        }
-      }
-
-      &:active {
-        color: #333333 !important;
-        background-color: transparent !important;
-
-        span {
-          color: #333333 !important;
-        }
+        background: rgba(59, 130, 246, 0.16) !important;
       }
     }
 
-    .router-link-active .el-menu-item {
-      background-color: #E3E3E3 !important;
-      color: #333333 !important;
-      border-radius: 4px !important;
+    .el-menu-item.is-active,
+    .router-link-active > .el-menu-item {
+      color: #ffffff !important;
+      background: linear-gradient(90deg, $primary 0%, #3b82f6 100%) !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
 
       span {
-        color: #333333 !important;
-        font-weight: 500 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
       }
     }
-
-    .is-active {
-      color: rgb(191, 203, 217) !important;
-    }
   }
 
-  .el-submenu.is-active {
-    >.el-submenu__title {
-      color: #f4f4f5 !important;
-    }
+  .el-submenu.is-active > .el-submenu__title {
+    color: #ffffff !important;
   }
 
-  .el-submenu {
-    >.el-submenu__title {
-      min-width: 190px !important;
-      background-color: #272a36 !important;
-    }
-
-    .el-menu-item {
-      min-width: 190px !important;
-      background-color: #272a36 !important;
-    }
+  .el-submenu .el-menu-item {
+    min-width: 0 !important;
+    padding-left: 44px !important;
+    font-size: 13px;
   }
 
-  .el-menu-item {
-    i {
-      color: inherit;
-      font-size: 20px;
-      margin-right: 9px;
-    }
-
-    position: relative;
+  .el-submenu__title {
     font-size: 14px !important;
-    padding-left: 52px !important;
+  }
+
+  .el-menu-item i,
+  .el-submenu__title i {
+    color: inherit;
+    font-size: 18px;
+    margin-right: 12px;
+  }
+
+  .el-submenu__icon-arrow {
+    right: 16px;
+    margin-top: -4px;
+    color: currentColor;
   }
 
   .simple-mode.first-level {
@@ -105,24 +101,6 @@
     }
   }
 
-  .el-icon-arrow-down {
-    &:before {
-      color: #fff;
-    }
-  }
-
-  .el-submenu__title {
-    font-size: 16px !important;
-    position: relative;
-    z-index: 9;
-
-    svg {
-      margin-right: 5px !important;
-      width: 28px !important;
-      height: 28px !important;
-    }
-  }
-
   .horizontal-collapse-transition {
     transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
   }
@@ -136,7 +114,7 @@
   }
 
   .el-scrollbar__bar.is-vertical {
-    right: 0px;
+    right: 4px;
   }
 
   .el-scrollbar__bar.is-horizontal {
@@ -158,25 +136,19 @@
     margin-right: 0;
   }
 
-  .sidebar-container .el-menu .el-menu-item {
-    padding-left: 0 !important;
-
-    &:hover {
-      background-color: #4D4D4D !important;
+  .sidebar-container {
+    .el-menu {
+      padding-left: 10px;
+      padding-right: 10px;
     }
 
-    i {
-      margin-right: 0;
+    .el-menu-item {
+      padding: 0 !important;
+      text-align: center;
+
+      i {
+        margin-right: 0;
+      }
     }
-  }
-
-  .sidebar-container .router-link-active .el-menu-item,
-  .el-menu-item.is-active {
-    background-color: #E3E3E3 !important;
-  }
-
-  .sidebar-container .router-link-active .el-menu-item:hover,
-  .el-menu-item.is-active {
-    background-color: #00c3ff !important;
   }
 }

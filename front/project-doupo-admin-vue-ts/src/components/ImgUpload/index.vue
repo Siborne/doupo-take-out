@@ -92,7 +92,7 @@ export default class extends Vue {
 <style lang='scss'>
 .borderNone {
   .el-upload {
-    border: 1px solid #d9d9d9 !important;
+    border: 1px solid $gray-4 !important;
   }
 }
 </style>
@@ -131,7 +131,7 @@ export default class extends Vue {
 }
 .upload-tips {
   font-size: 12px;
-  color: #666666;
+  color: $gray-2;
   display: inline-block;
   line-height: 17px;
   margin-left: 36px;
@@ -155,7 +155,7 @@ export default class extends Vue {
   flex-direction: column;
 }
 .avatar-uploader .el-upload {
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed $gray-4;
   border-radius: 6px;
   cursor: pointer;
   position: relative;
@@ -166,7 +166,7 @@ export default class extends Vue {
 }
 
 .avatar-uploader .el-upload:hover {
-  border-color: #00c3ff;
+  border-color: $primary;
 }
 .el-upload-span {
   width: 100px;
@@ -184,7 +184,7 @@ export default class extends Vue {
 
 .avatar-uploader-icon {
   font-size: 28px;
-  color: #8c939d;
+  color: $gray-3;
   width: 200px;
   height: 160px;
   line-height: 160px;

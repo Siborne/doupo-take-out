@@ -1,5 +1,11 @@
 <template>
   <div class="dashboard-container home">
+    <div class="page-heading">
+      <div>
+        <h1>工作台</h1>
+        <p>今日门店经营概览与订单动态</p>
+      </div>
+    </div>
     <!-- 营业数据 -->
     <Overview :overviewData="overviewData" />
     <!-- end -->

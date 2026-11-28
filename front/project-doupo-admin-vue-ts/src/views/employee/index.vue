@@ -1,8 +1,14 @@
 <template>
   <div class="dashboard-container">
+    <div class="page-heading">
+      <div>
+        <h1>员工管理</h1>
+        <p>管理员工账号与启用状态</p>
+      </div>
+    </div>
     <div class="container">
       <div class="tableBar">
-        <label style="margin-right: 5px">员工姓名：</label>
+        <label>员工姓名：</label>
         <el-input
           v-model="input"
           placeholder="请输入员工姓名"
@@ -14,13 +20,11 @@
         <el-button class="normal-btn continue" @click="init(true)"
           >查询</el-button
         >
-        <el-button
-          type="primary"
-          style="float: right"
-          @click="addEmployeeHandle('add')"
-        >
-          + 添加员工
-        </el-button>
+        <div class="tableLab">
+          <el-button type="primary" @click="addEmployeeHandle('add')">
+            + 添加员工
+          </el-button>
+        </div>
       </div>
       <el-table
         :data="tableData"
@@ -42,7 +46,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="updateTime" label="最后操作时间" />
-        <el-table-column label="操作" width="160" align="center">
+        <el-table-column label="操作" width="200" align="center">
           <template slot-scope="scope">
             <el-button
               type="text"
@@ -202,6 +206,25 @@ export default class extends Vue {
 
 <style lang="scss" scoped>
 .disabled-text {
-  color: #bac0cd !important;
+  color: $gray-3 !important;
+}
+
+.dashboard-container {
+  .tableBar {
+    margin-bottom: 18px;
+  }
+
+  .normal-btn {
+    color: #ffffff;
+    background: $primary;
+    border-color: $primary;
+
+    &:hover,
+    &:focus {
+      color: #ffffff;
+      background: $primary-hover;
+      border-color: $primary-hover;
+    }
+  }
 }
 </style>

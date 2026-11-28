@@ -33,7 +33,7 @@ export default class extends Vue {
     margin-bottom: 26px;
   }
   p {
-    color: #818693;
+    color: #64748b;
   }
 }
 /* @import url(); 引入css类 */

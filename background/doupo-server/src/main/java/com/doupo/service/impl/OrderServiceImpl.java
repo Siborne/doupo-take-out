@@ -70,7 +70,10 @@ public class OrderServiceImpl implements OrderService {
 
         //检查用户的收货地址是否超出配送范围
         String address = addressBook.getCityName() + addressBook.getDistrictName() + addressBook.getDetail();
-        checkOutOfRange(address);
+        // 百度地图 ak 未配置时跳过配送范围校验，避免本地开发无法下单
+        if (ak != null && !ak.isBlank() && !"local-dev".equalsIgnoreCase(ak)) {
+            checkOutOfRange(address);
+        }
 
         Long userId = BaseContext.getCurrentId();
         ShoppingCart shoppingCart = new ShoppingCart();

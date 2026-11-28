@@ -447,20 +447,20 @@ export default class extends Vue {
 // }
 .addBrand-container {
   .avatar-uploader .el-upload {
-    border: 1px dashed #d9d9d9;
-    border-radius: 6px;
+    border: 1px dashed $gray-4;
+    border-radius: 12px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
   }
 
   .avatar-uploader .el-upload:hover {
-    border-color: #00c3ff;
+    border-color: $primary;
   }
 
   .avatar-uploader-icon {
     font-size: 28px;
-    color: #8c939d;
+    color: $gray-3;
     width: 200px;
     height: 160px;
     line-height: 160px;
@@ -496,22 +496,22 @@ export default class extends Vue {
     }
 
     .el-input-number__increase {
-      border-left: solid 1px #fbe396;
-      background: #fffbf0;
+      border-left: solid 1px $primary-border;
+      background: $primary-soft;
     }
 
     .el-input-number__decrease {
-      border-right: solid 1px #fbe396;
-      background: #fffbf0;
+      border-right: solid 1px $primary-border;
+      background: $primary-soft;
     }
 
     input {
-      border: 1px solid #fbe396;
+      border: 1px solid $primary-border;
     }
 
     .table {
-      border: solid 1px #ebeef5;
-      border-radius: 3px;
+      border: solid 1px $gray-6;
+      border-radius: 10px;
 
       th {
         padding: 5px 0;
@@ -536,7 +536,7 @@ export default class extends Vue {
 
     .el-dialog__body {
       padding: 0;
-      border-bottom: solid 1px #efefef;
+      border-bottom: solid 1px $gray-6;
     }
     .seachDish {
       .el-input__inner {
@@ -550,14 +550,16 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .addBrand {
   &-container {
-    margin: 30px;
+    margin: 24px;
 
     .container {
       position: relative;
       z-index: 1;
       background: #fff;
-      padding: 30px;
-      border-radius: 4px;
+      padding: 24px;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       min-height: 500px;
 
       .subBox {
@@ -572,21 +574,21 @@ export default class extends Vue {
         width: 777px;
 
         .addBut {
-          background: #00c3ff;
+          background: $primary;
           display: inline-block;
           padding: 0px 20px;
           border-radius: 3px;
           line-height: 40px;
           cursor: pointer;
           border-radius: 4px;
-          color: #333333;
+          color: #ffffff;
           font-weight: 500;
         }
 
         .content {
-          background: #fafafb;
+          background: #f8fafc;
           padding: 20px;
-          border: solid 1px #d8dde3;
+          border: solid 1px $gray-4;
           border-radius: 3px;
         }
       }

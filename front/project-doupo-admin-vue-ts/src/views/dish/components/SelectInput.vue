@@ -70,7 +70,7 @@ export default class extends Vue {
     width: 100%;
     // padding: 0 10px;
     border-radius: 3px;
-    border: solid 1px #e4e7ed;
+    border: solid 1px $gray-6;
     line-height: 30px;
     text-align: center;
     background: #fff;
@@ -81,15 +81,16 @@ export default class extends Vue {
       display: inline-block;
       width: 100%;
       line-height: 35px;
-      border-bottom: solid 1px #f4f4f4;
-      color: #666;
+      border-bottom: solid 1px $gray-5;
+      color: $gray-2;
       margin: 0 !important;
       &:hover {
-        background-color: #fffbf0;
+        background-color: $primary-soft;
+        color: $primary;
       }
       &:active {
-        background-color: #fffbf0;
-        color: #00c3ff;
+        background-color: $primary-soft-2;
+        color: $primary;
       }
     }
     .none {

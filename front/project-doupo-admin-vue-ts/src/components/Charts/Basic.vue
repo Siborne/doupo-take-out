@@ -55,11 +55,11 @@ export default class extends mixins(ResizeMixin) {
                     'text': this.title,
                     'top': '0',
                     'textStyle': {
-                        'color': '#000',
+                        'color': '#0f172a',
                         'fontSize': 18
                     },
                     'subtextStyle': {
-                        'color': '#90979c',
+                        'color': '#64748b',
                         'fontSize': 16
                     }
                 },
@@ -80,7 +80,7 @@ export default class extends mixins(ResizeMixin) {
                     'type': 'category',
                     'axisLine': {
                         'lineStyle': {
-                            'color': '#90979c'
+                            'color': '#e2e8f0'
                         }
                     },
                     'splitLine': {
@@ -105,7 +105,7 @@ export default class extends mixins(ResizeMixin) {
                     },
                     'axisLine': {
                         'lineStyle': {
-                            'color': '#90979c'
+                            'color': '#e2e8f0'
                         }
                     },
                     'axisTick': {
@@ -130,8 +130,8 @@ export default class extends mixins(ResizeMixin) {
                             'color': new echarts.graphic.LinearGradient(
                                 0, 0, 0, 1,
                                 [
-                                    {'offset': 0, 'color': '#FFA868'},
-                                    {'offset': 1, 'color': '#FF9240'}
+                                    {'offset': 0, 'color': '#3b82f6'},
+                                    {'offset': 1, 'color': '#2563eb'}
                                 ]
                             )
                         },

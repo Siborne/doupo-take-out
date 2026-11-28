@@ -4,6 +4,7 @@
     :visible.sync="dialogFormVisible"
     width="568px"
     class="pwdCon"
+    append-to-body
     @close="handlePwdClose()"
   >
     <el-form :model="form" label-width="85px" :rules="rules" ref="form">
@@ -93,24 +94,22 @@ export default class extends Vue {
 }
 </script>
 <style lang="scss">
-.navbar {
-  .pwdCon {
-    .el-dialog__body {
-      padding-top: 60px;
-      padding: 60px 100px 0;
-    }
-    .el-input__inner {
-      padding: 0 12px;
-    }
-    .el-form-item {
-      margin-bottom: 26px;
-    }
-    .el-form-item__label {
-      text-align: left;
-    }
-    .el-dialog__footer {
-      padding-top: 14px;
-    }
+.pwdCon {
+  .el-dialog__body {
+    padding-top: 60px;
+    padding: 60px 100px 0;
+  }
+  .el-input__inner {
+    padding: 0 12px;
+  }
+  .el-form-item {
+    margin-bottom: 26px;
+  }
+  .el-form-item__label {
+    text-align: left;
+  }
+  .el-dialog__footer {
+    padding-top: 14px;
   }
 }
 </style>

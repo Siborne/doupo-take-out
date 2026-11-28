@@ -295,7 +295,7 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .addBrand {
   &-container {
-    margin: 30px;
+    margin: 24px;
     margin-top: 0px;
     .HeadLable {
       background-color: transparent;
@@ -306,8 +306,10 @@ export default class extends Vue {
       position: relative;
       z-index: 1;
       background: #fff;
-      padding: 30px;
-      border-radius: 4px;
+      padding: 24px;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       // min-height: 500px;
       .subBox {
         padding-top: 30px;

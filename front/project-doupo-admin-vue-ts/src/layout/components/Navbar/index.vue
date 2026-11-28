@@ -5,10 +5,12 @@
                  :is-active="sidebar.opened"
                  class="hamburger-container"
                  @toggleClick="toggleSideBar" />
-      <span v-if="status===1"
-            class="businessBtn">营业中</span>
-      <span v-else
-            class="businessBtn closing">打烊中</span>
+      <div class="store-status">
+        <span v-if="status===1"
+              class="businessBtn"><i class="status-dot" />营业中</span>
+        <span v-else
+              class="businessBtn closing"><i class="status-dot" />打烊中</span>
+      </div>
     </div>
 
     <div :key="restKey"
@@ -50,7 +52,9 @@
     <el-dialog title="营业状态设置"
                :visible.sync="dialogVisible"
                width="25%"
-               :show-close="false">
+               :show-close="false"
+               class="navbar-status-dialog"
+               append-to-body>
       <el-radio-group v-model="setStatus">
         <el-radio :label="1">
           营业中
@@ -217,8 +221,8 @@ export default class extends Vue {
           // 这里也可以把返回信息加入到message中显示
           message: `${
             jsonMsg.type === 1
-              ? `<span>您有1个<span style=color:#419EFF>订单待处理</span>,${jsonMsg.content},请及时接单</span>`
-              : `${jsonMsg.content}<span style='color:#419EFF;cursor: pointer'>去处理</span>`
+              ? `<span>您有1个<span style=color:#2563eb>订单待处理</span>,${jsonMsg.content},请及时接单</span>`
+              : `${jsonMsg.content}<span style='color:#2563eb;cursor: pointer'>去处理</span>`
           }`,
         })
       }
@@ -305,12 +309,13 @@ export default class extends Vue {
 
 <style lang="scss" scoped>
 .navbar {
-  height: 60px;
-  // overflow: hidden;
+  height: 64px;
   position: relative;
-  background: #00c3ff;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e8eef6;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  z-index: 9;
 
-  // box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   .statusBox {
     float: left;
     height: 100%;
@@ -318,16 +323,25 @@ export default class extends Vue {
     display: flex;
   }
   .hamburger-container {
-    // line-height: 54px;
-
-    padding: 0 12px 0 20px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 14px 0 22px;
     cursor: pointer;
-    transition: background 0.3s;
+    color: #475569;
+    transition: background 0.2s ease;
     -webkit-tap-highlight-color: transparent;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      background: #f1f5f9;
     }
+  }
+
+  .store-status {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-left: 6px;
   }
 
   .breadcrumb-container {
@@ -335,20 +349,20 @@ export default class extends Vue {
   }
   .right-menu {
     float: right;
-
-    margin-right: 20px;
-
-    color: #ffffff;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-right: 24px;
+    color: #475569;
     font-size: 14px;
 
     span {
-      padding: 0 10px;
-      width: 130px;
-      display: inline-block;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
       cursor: pointer;
-      &:hover {
-        background: rgba(255, 255, 255, 0.52);
-      }
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
     .amendPwdIcon {
       i {
@@ -402,18 +416,15 @@ export default class extends Vue {
   }
   .rightStatus {
     height: 100%;
-    line-height: 60px;
     display: flex;
     align-items: center;
     float: left;
   }
   .avatar-wrapper {
-    margin-top: 14px;
-    margin-left: 18px;
+    margin-left: 16px;
     position: relative;
-    // vertical-align: middle;
     float: right;
-    width: 120px;
+    width: 128px;
     text-align: left;
     .user-avatar {
       cursor: pointer;
@@ -431,43 +442,73 @@ export default class extends Vue {
     }
 
     .el-button--primary {
-      // height: 32px;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 4px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      border-radius: 9px;
       padding-top: 0px;
       padding-bottom: 0px;
       position: relative;
-      // top: -15px;
-      width: 120px;
-      // padding: 11px 12px 10px;
+      width: 128px;
       padding-left: 12px;
       text-align: left;
-      border: 0 none;
-      height: 32px;
-      line-height: 32px;
+      height: 38px;
+      line-height: 36px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+
+      &:hover,
+      &:focus {
+        background: #eaf2ff;
+        border-color: #bfdbfe;
+        color: $primary;
+      }
+
       &.active {
-        background: rgba(250, 250, 250, 0);
-        border: 0 none;
+        background: #eaf2ff;
+        border-color: #bfdbfe;
+        color: $primary;
         .el-icon-arrow-down {
-          transform: rotate(-180deg);
+          transform: rotate(225deg) translateY(-2px);
         }
       }
     }
   }
   .businessBtn {
-    height: 22px;
-    line-height: 20px;
-    background: #fd3333;
-    border: 1px solid #ffffff;
-    border-radius: 4px;
-    display: inline-block;
-    padding: 0 6px;
-    color: #fff;
+    height: 28px;
+    line-height: 26px;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 11px;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    }
   }
   .closing {
-    background: #6a6a6a;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
+
+    .status-dot {
+      background: #94a3b8;
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.16);
+    }
   }
   .navicon {
+    color: #64748b;
+
     i {
       display: inline-block;
       width: 18px;
@@ -475,11 +516,17 @@ export default class extends Vue {
       vertical-align: sub;
       margin: 0 4px 0 0;
     }
+
+    &:hover {
+      color: $primary;
+      background: $primary-soft;
+    }
   }
   .operatingState {
     i {
       background: url('./../../../assets/icons/time.png') no-repeat;
       background-size: contain;
+      opacity: 0.72;
     }
   }
   .mesCenter {
@@ -500,66 +547,13 @@ export default class extends Vue {
   width: 419px !important;
   .el-notification__title {
     margin-bottom: 14px;
-    color: #333;
+    color: $gray-1;
     .el-notification__content {
-      color: #333;
+      color: $gray-2;
     }
   }
 }
 .navbar {
-  .el-dialog {
-    min-width: auto !important;
-  }
-  .el-dialog__header {
-    height: 61px;
-    line-height: 60px;
-    background: #fbfbfa;
-    padding: 0 30px;
-    font-size: 16px;
-    color: #333;
-    border: 0 none;
-  }
-  .el-dialog__body {
-    padding: 10px 30px 30px;
-    .el-radio,
-    .el-radio__input {
-      white-space: normal;
-    }
-    .el-radio__label {
-      padding-left: 5px;
-      color: #333;
-      font-weight: 700;
-      span {
-        display: block;
-        line-height: 20px;
-        padding-top: 12px;
-        color: #666;
-        font-weight: normal;
-      }
-    }
-    .el-radio__input.is-checked .el-radio__inner {
-      &::after {
-        background: #333;
-      }
-    }
-    .el-radio-group {
-      & > .is-checked {
-        border: 1px solid #00c3ff;
-      }
-    }
-    .el-radio {
-      width: 100%;
-      background: #fbfbfa;
-      border: 1px solid #e5e4e4;
-      border-radius: 4px;
-      padding: 14px 22px;
-      margin-top: 20px;
-    }
-    .el-radio__input.is-checked + .el-radio__label {
-      span {
-      }
-    }
-  }
   .el-badge__content.is-fixed {
     top: 24px;
     right: 2px;
@@ -578,49 +572,104 @@ export default class extends Vue {
     }
   }
 }
+
+.navbar-status-dialog {
+  .el-dialog {
+    min-width: auto !important;
+  }
+  .el-dialog__header {
+    height: 64px;
+    line-height: 64px;
+    background: #f8fafc;
+    padding: 0 30px;
+    font-size: 16px;
+    color: $gray-1;
+    border-bottom: 1px solid #eef2f7;
+  }
+  .el-dialog__body {
+    padding: 10px 30px 30px;
+    .el-radio,
+    .el-radio__input {
+      white-space: normal;
+    }
+    .el-radio__label {
+      padding-left: 5px;
+      color: $text;
+      font-weight: 600;
+      span {
+        display: block;
+        line-height: 20px;
+        padding-top: 12px;
+        color: $gray-2;
+        font-weight: normal;
+      }
+    }
+    .el-radio__input.is-checked .el-radio__inner {
+      &::after {
+        background: $primary;
+      }
+    }
+    .el-radio-group {
+      & > .is-checked {
+        border: 1px solid $primary;
+        background: $primary-soft;
+      }
+    }
+    .el-radio {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 22px;
+      margin-top: 20px;
+    }
+  }
+}
 .el-icon-arrow-down {
-  background: url('./../../../assets/icons/up.png') no-repeat 50% 50%;
-  background-size: contain;
   width: 8px;
   height: 8px;
-  transform: rotate(0eg);
-  margin-left: 16px;
-  position: absolute;
-  right: 16px;
-  top: 12px;
+  margin-left: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+
   &:before {
     content: '';
   }
 }
 
-.userInfo {
-  background: #fff;
+.userList {
   position: absolute;
-  top: 0px;
+  top: 42px;
   left: 0;
   z-index: 99;
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.14);
   width: 100%;
-  border-radius: 4px;
-  line-height: 32px;
-  padding: 0 0 5px;
-  height: 105px;
-  // .active {
-  //   top: 0;
-  //   left: 0;
-  // }
-  .userList {
-    width: 95%;
-    // // margin-top: -5px;
-    // position: absolute;
-    // top: 35px;
-    padding-left: 5px;
+  background: #fff;
+  border: 1px solid #e8eef6;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+  line-height: 38px;
+  padding: 6px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
   }
+
   p {
     cursor: pointer;
     height: 32px;
     line-height: 32px;
-    padding: 0 5px 0 7px;
+    padding: 0 10px;
+    border-radius: 7px;
+    color: #475569;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
     i {
       margin-left: 10px;
 
@@ -629,12 +678,13 @@ export default class extends Vue {
       float: right;
     }
     &:hover {
-      background: #f6f1e1;
+      color: $primary;
+      background: $primary-soft;
     }
   }
 }
 .msgTip {
-  color: #419eff;
+  color: $primary;
   padding: 0 5px;
 }
 // .el-dropdown{

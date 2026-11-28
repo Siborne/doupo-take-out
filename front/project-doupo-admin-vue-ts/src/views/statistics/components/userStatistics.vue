@@ -42,9 +42,10 @@ export default class extends Vue {
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#fff', //背景颜色（此时为默认色）
-        borderRadius: 2, //边框圆角
+        borderRadius: 8, //边框圆角
+        borderColor: '#e2e8f0',
         textStyle: {
-          color: '#333', //字体颜色
+          color: '#334155', //字体颜色
           fontSize: 12, //字体大小
           fontWeight: 300,
         },
@@ -62,14 +63,14 @@ export default class extends Vue {
         axisLabel: {
           //X轴字体颜色
           textStyle: {
-            color: '#666',
+            color: '#64748b',
             fontSize: '12px',
           },
         },
         axisLine: {
           //X轴线颜色
           lineStyle: {
-            color: '#E5E4E4',
+            color: '#e2e8f0',
             width: 1, //x轴线的宽度
           },
         },
@@ -83,7 +84,7 @@ export default class extends Vue {
           //interval: 100,
           axisLabel: {
             textStyle: {
-              color: '#666',
+              color: '#64748b',
               fontSize: '12px',
             },
             // formatter: "{value} ml",//单位
@@ -100,16 +101,18 @@ export default class extends Vue {
           symbolSize: 10,
           // symbol:"circle", //设置折线点定位实心点
           itemStyle: {
-            normal: {
-              color: '#FFD000',
-              lineStyle: {
-                color: '#FFD000',
-              },
-            },
-            emphasis: {
+            color: '#2563eb',
+          },
+          lineStyle: {
+            color: '#2563eb',
+            width: 2.5,
+          },
+          emphasis: {
+            scale: true,
+            itemStyle: {
               color: '#fff',
-              borderWidth: 5,
-              borderColor: '#00c3ff',
+              borderWidth: 2,
+              borderColor: '#2563eb',
             },
           },
 
@@ -124,18 +127,18 @@ export default class extends Vue {
           symbolSize: 10, //圆点大小
           // symbol:"circle", //设置折线点定位实心点
           itemStyle: {
-            normal: {
-              color: '#FD7F7F',
-              fontWeigth: 300,
-              lineStyle: {
-                color: '#FD7F7F',
-              },
-            },
-            emphasis: {
-              // 圆点颜色
+            color: '#60a5fa',
+          },
+          lineStyle: {
+            color: '#60a5fa',
+            width: 2.5,
+          },
+          emphasis: {
+            scale: true,
+            itemStyle: {
               color: '#fff',
-              borderWidth: 5,
-              borderColor: '#FD7F7F',
+              borderWidth: 2,
+              borderColor: '#60a5fa',
             },
           },
 

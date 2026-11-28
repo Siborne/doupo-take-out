@@ -35,7 +35,7 @@ public interface ReportMapper {
      * @param map
      * @return
      */
-    List<OrderStatisticsDTO> getOrderStatistics(LocalDate begin, LocalDate end);
+    List<OrderStatisticsDTO> getOrderStatistics(LocalDateTime begin, LocalDateTime end);
 
     /**
      * 销量排名

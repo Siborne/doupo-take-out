@@ -50,38 +50,39 @@ export default class extends mixins(ResizeMixin) {
   position: relative;
   height: 100%;
   width: 100%;
-  min-width: 1366px;
+  min-width: 1200px;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
 .main-container {
   height: 100%;
-  background: #f3f4f7;
+  background: $bgColor;
   position: relative;
-  width: calc(100% - 190px);
+  width: calc(100% - #{$sideBarWidth});
 }
 
 .drawer-bg {
-  background: #000;
-  opacity: 0.3;
+  background: #0f172a;
+  opacity: 0.45;
   width: 100%;
   top: 0;
   height: 100%;
   position: absolute;
   z-index: 999;
+  backdrop-filter: blur(2px);
 }
 
 .main-container {
   min-height: 100%;
-  transition: margin-left 0.28s;
+  transition: margin-left 0.24s ease, width 0.24s ease;
   margin-left: $sideBarWidth;
-  background: $gray-5;
+  background: $bgColor;
   position: relative;
 }
 
 .sidebar-container {
-  transition: width 0.28s;
+  transition: width 0.24s ease;
   width: $sideBarWidth !important;
   height: 100%;
   position: fixed;
@@ -95,12 +96,12 @@ export default class extends mixins(ResizeMixin) {
 
 .hideSidebar {
   .main-container {
-    margin-left: 80px;
-    width: calc(100% - 80px);
+    margin-left: 88px;
+    width: calc(100% - 88px);
   }
 
   .sidebar-container {
-    width: 80px !important;
+    width: 88px !important;
   }
 }
 
@@ -111,7 +112,7 @@ export default class extends mixins(ResizeMixin) {
   }
 
   .sidebar-container {
-    transition: transform 0.28s;
+    transition: transform 0.24s ease;
     width: $sideBarWidth !important;
   }
 

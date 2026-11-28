@@ -245,7 +245,9 @@ public class ReportServiceImpl implements ReportService {
         }
 
         // 2. 一次性从数据库查询统计数据 (1条SQL搞定)
-        List<OrderStatisticsDTO> statsList = reportMapper.getOrderStatistics(begin, end);
+        List<OrderStatisticsDTO> statsList = reportMapper.getOrderStatistics(
+                LocalDateTime.of(begin, LocalTime.MIN),
+                LocalDateTime.of(end, LocalTime.MAX));
 
         // 3. 转成 Map 结构：日期 -> DTO对象，方便 O(1) 速度查找
         Map<LocalDate, OrderStatisticsDTO> statsMap = statsList.stream()

@@ -443,14 +443,16 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .addBrand {
   &-container {
-    margin: 30px;
+    margin: 24px;
 
     .container {
       position: relative;
       z-index: 1;
       background: #fff;
-      padding: 30px;
-      border-radius: 4px;
+      padding: 24px;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
       min-height: 500px;
 
       .subBox {
@@ -471,25 +473,25 @@ export default class extends Vue {
   width: 777px;
 
   .addBut {
-    background: #00c3ff;
+    background: $primary;
     display: inline-block;
     padding: 0px 20px;
     border-radius: 3px;
     line-height: 40px;
     cursor: pointer;
     border-radius: 4px;
-    color: #333333;
+    color: #ffffff;
     font-weight: 500;
   }
 
   .flavor {
-    border: solid 1px #dfe2e8;
-    border-radius: 3px;
+    border: solid 1px $gray-6;
+    border-radius: 10px;
     padding: 15px;
-    background: #fafafb;
+    background: #f8fafc;
 
     .title {
-      color: #606168;
+      color: $gray-2;
       .des-box {
         padding-left: 44px;
       }
@@ -518,19 +520,19 @@ export default class extends Vue {
           flex-wrap: wrap;
           border-radius: 3px;
           min-height: 39px;
-          border: solid 1px #d8dde3;
+          border: solid 1px $gray-4;
           background: #fff;
           padding: 0 5px;
 
           span {
             display: inline-block;
-            color: #00c3ff;
+            color: $primary;
             margin: 5px;
             line-height: 26px;
             padding: 0 10px;
-            background: #fffbf0;
-            border: 1px solid #fbe396;
-            border-radius: 4px;
+            background: $primary-soft;
+            border: 1px solid $primary-border;
+            border-radius: 7px;
             font-size: 12px;
 
             i {
@@ -551,7 +553,7 @@ export default class extends Vue {
         .delFlavor {
           display: inline-block;
           padding: 0 10px;
-          color: #f19c59;
+          color: $pink;
           cursor: pointer;
         }
       }

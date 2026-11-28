@@ -27,11 +27,11 @@
   bottom: 0;
   height: 42px;
   line-height: 42px;
-  color: #666;
+  color: #64748b;
 }
 
 #tabs {
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 #tabs li {
@@ -45,13 +45,13 @@
   position: relative;
   z-index: 1;
   margin-bottom: -1px;
-  color: #666;
+  color: #64748b;
 }
 
 
 #tabs .active {
-  border-bottom-color: #f00;
-  color: #222;
+  border-bottom-color: #2563eb;
+  color: #0f172a;
 }
 
 .tab-container .content {
@@ -66,7 +66,7 @@
 }
 
 .main .logo {
-  color: #333;
+  color: #0f172a;
   text-align: left;
   margin-bottom: 30px;
   line-height: 1;
@@ -78,7 +78,7 @@
 
 .main .logo a {
   font-size: 160px;
-  color: #333;
+  color: #0f172a;
 }
 
 .helps {
@@ -88,8 +88,8 @@
 .helps pre {
   padding: 20px;
   margin: 10px 0;
-  border: solid 1px #e7e1cd;
-  background-color: #fffdef;
+  border: solid 1px #bfdbfe;
+  background-color: #eff6ff;
   overflow: auto;
 }
 
@@ -118,7 +118,7 @@
   line-height: 100px;
   font-size: 42px;
   margin: 10px auto;
-  color: #333;
+  color: #2563eb;
   -webkit-transition: font-size 0.25s linear, width 0.25s linear;
   -moz-transition: font-size 0.25s linear, width 0.25s linear;
   transition: font-size 0.25s linear, width 0.25s linear;
@@ -142,12 +142,12 @@
 
 .icon_lists li .name,
 .icon_lists li .code-name {
-  color: #666;
+  color: #64748b;
 }
 
 /* markdown 样式 */
 .markdown {
-  color: #666;
+  color: #64748b;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -162,7 +162,7 @@
 }
 
 .markdown h1 {
-  color: #404040;
+  color: #0f172a;
   font-weight: 500;
   line-height: 40px;
   margin-bottom: 24px;
@@ -173,7 +173,7 @@
 .markdown h4,
 .markdown h5,
 .markdown h6 {
-  color: #404040;
+  color: #0f172a;
   margin: 1.6em 0 0.6em 0;
   font-weight: 500;
   clear: both;
@@ -206,7 +206,7 @@
 .markdown hr {
   height: 1px;
   border: 0;
-  background: #e9e9e9;
+  background: #e2e8f0;
   margin: 16px 0;
   clear: both;
 }
@@ -251,8 +251,8 @@
 .markdown code {
   margin: 0 3px;
   padding: 0 5px;
-  background: #eee;
-  border-radius: 3px;
+  background: #f1f5f9;
+  border-radius: 7px;
 }
 
 .markdown strong,
@@ -264,32 +264,32 @@
   border-collapse: collapse;
   border-spacing: 0px;
   empty-cells: show;
-  border: 1px solid #e9e9e9;
+  border: 1px solid #e2e8f0;
   width: 95%;
   margin-bottom: 24px;
 }
 
 .markdown>table th {
   white-space: nowrap;
-  color: #333;
+  color: #0f172a;
   font-weight: 600;
 }
 
 .markdown>table th,
 .markdown>table td {
-  border: 1px solid #e9e9e9;
+  border: 1px solid #e2e8f0;
   padding: 8px 16px;
   text-align: left;
 }
 
 .markdown>table th {
-  background: #F7F7F7;
+  background: #f8fafc;
 }
 
 .markdown blockquote {
   font-size: 90%;
-  color: #999;
-  border-left: 4px solid #e9e9e9;
+  color: #94a3b8;
+  border-left: 4px solid #dbeafe;
   padding-left: 0.8em;
   margin: 1em 0;
 }
@@ -305,7 +305,7 @@
 }
 
 .markdown .waiting {
-  color: #ccc;
+  color: #cbd5e1;
 }
 
 .markdown h1:hover .anchor,
@@ -326,15 +326,15 @@
 
 .hljs {
   display: block;
-  background: white;
+  background: #ffffff;
   padding: 0.5em;
-  color: #333333;
+  color: #0f172a;
   overflow-x: auto;
 }
 
 .hljs-comment,
 .hljs-meta {
-  color: #969896;
+  color: #94a3b8;
 }
 
 .hljs-string,
@@ -343,29 +343,29 @@
 .hljs-strong,
 .hljs-emphasis,
 .hljs-quote {
-  color: #df5000;
+  color: #1d4ed8;
 }
 
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-type {
-  color: #a71d5d;
+  color: #2563eb;
 }
 
 .hljs-literal,
 .hljs-symbol,
 .hljs-bullet,
 .hljs-attribute {
-  color: #0086b3;
+  color: #0369a1;
 }
 
 .hljs-section,
 .hljs-name {
-  color: #63a35c;
+  color: #0284c7;
 }
 
 .hljs-tag {
-  color: #333333;
+  color: #0f172a;
 }
 
 .hljs-title,
@@ -374,17 +374,17 @@
 .hljs-selector-class,
 .hljs-selector-attr,
 .hljs-selector-pseudo {
-  color: #795da3;
+  color: #1e40af;
 }
 
 .hljs-addition {
-  color: #55a532;
-  background-color: #eaffea;
+  color: #16a34a;
+  background-color: #f0fdf4;
 }
 
 .hljs-deletion {
-  color: #bd2c00;
-  background-color: #ffecec;
+  color: #ef4444;
+  background-color: #fef2f2;
 }
 
 .hljs-link {
@@ -427,7 +427,7 @@ pre[class*="language-"] ::-moz-selection,
 code[class*="language-"]::-moz-selection,
 code[class*="language-"] ::-moz-selection {
   text-shadow: none;
-  background: #b3d4fc;
+  background: #bfdbfe;
 }
 
 pre[class*="language-"]::selection,
@@ -435,7 +435,7 @@ pre[class*="language-"] ::selection,
 code[class*="language-"]::selection,
 code[class*="language-"] ::selection {
   text-shadow: none;
-  background: #b3d4fc;
+  background: #bfdbfe;
 }
 
 @media print {
@@ -455,7 +455,7 @@ pre[class*="language-"] {
 
 :not(pre)>code[class*="language-"],
 pre[class*="language-"] {
-  background: #f5f2f0;
+  background: #f8fafc;
 }
 
 /* Inline code */
@@ -473,7 +473,7 @@ pre[class*="language-"] {
 }
 
 .token.punctuation {
-  color: #999;
+  color: #94a3b8;
 }
 
 .namespace {
@@ -487,7 +487,7 @@ pre[class*="language-"] {
 .token.constant,
 .token.symbol,
 .token.deleted {
-  color: #905;
+  color: #2563eb;
 }
 
 .token.selector,
@@ -496,7 +496,7 @@ pre[class*="language-"] {
 .token.char,
 .token.builtin,
 .token.inserted {
-  color: #690;
+  color: #0284c7;
 }
 
 .token.operator,
@@ -504,25 +504,25 @@ pre[class*="language-"] {
 .token.url,
 .language-css .token.string,
 .style .token.string {
-  color: #9a6e3a;
+  color: #1d4ed8;
   background: hsla(0, 0%, 100%, .5);
 }
 
 .token.atrule,
 .token.attr-value,
 .token.keyword {
-  color: #07a;
+  color: #1e40af;
 }
 
 .token.function,
 .token.class-name {
-  color: #DD4A68;
+  color: #3b82f6;
 }
 
 .token.regex,
 .token.important,
 .token.variable {
-  color: #e90;
+  color: #2563eb;
 }
 
 .token.important,

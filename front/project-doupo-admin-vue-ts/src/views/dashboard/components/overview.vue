@@ -6,27 +6,41 @@
     </h2>
     <div class="overviewBox">
       <ul>
-        <li>
-          <p class="tit">营业额</p>
-          <p class="num">¥ {{ overviewData.turnover }}</p>
+        <li class="metric-card">
+          <div class="metric-head">
+            <p class="tit">营业额</p>
+            <span class="metric-icon"><i class="el-icon-wallet"></i></span>
+          </div>
+          <p class="num">¥ {{ Number(overviewData.turnover || 0).toFixed(2) }}</p>
         </li>
-        <li>
-          <p class="tit">有效订单</p>
+        <li class="metric-card">
+          <div class="metric-head">
+            <p class="tit">有效订单</p>
+            <span class="metric-icon"><i class="el-icon-document"></i></span>
+          </div>
           <p class="num">{{ overviewData.validOrderCount }}</p>
         </li>
-        <li>
-          <p class="tit">订单完成率</p>
+        <li class="metric-card">
+          <div class="metric-head">
+            <p class="tit">订单完成率</p>
+            <span class="metric-icon"><i class="el-icon-data-line"></i></span>
+          </div>
           <p class="num">
             {{ (overviewData.orderCompletionRate * 100).toFixed(0) }}%
           </p>
         </li>
-        <li>
-          <p class="tit">平均客单价</p>
-          <p class="num">¥ {{ overviewData.unitPrice }}</p>
+        <li class="metric-card">
+          <div class="metric-head">
+            <p class="tit">平均客单价</p>
+            <span class="metric-icon"><i class="el-icon-coin"></i></span>
+          </div>
+          <p class="num">¥ {{ Number(overviewData.unitPrice || 0).toFixed(2) }}</p>
         </li>
-
-        <li>
-          <p class="tit">新增用户</p>
+        <li class="metric-card">
+          <div class="metric-head">
+            <p class="tit">新增用户</p>
+            <span class="metric-icon"><i class="el-icon-user"></i></span>
+          </div>
           <p class="num">{{ overviewData.newUsers }}</p>
         </li>
       </ul>

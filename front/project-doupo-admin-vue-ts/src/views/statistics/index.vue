@@ -1,5 +1,11 @@
 <template>
   <div class="dashboard-container home">
+    <div class="page-heading">
+      <div>
+        <h1>数据统计</h1>
+        <p>营业、订单与用户趋势分析</p>
+      </div>
+    </div>
     <!-- 标题 -->
     <TitleIndex @sendTitleInd="getTitleNum" :flag="flag" :tateData="tateData" />
     <!-- end -->

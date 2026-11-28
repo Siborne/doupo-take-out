@@ -1,8 +1,14 @@
 <template>
   <div class="dashboard-container">
+    <div class="page-heading">
+      <div>
+        <h1>菜品管理</h1>
+        <p>维护菜品信息、分类与售卖状态</p>
+      </div>
+    </div>
     <div class="container">
       <div class="tableBar">
-        <label style="margin-right: 10px">菜品名称：</label>
+        <label>菜品名称：</label>
         <el-input v-model="input"
                   placeholder="请填写菜品名称"
                   style="width: 14%"
@@ -10,7 +16,7 @@
                   @clear="init"
                   @keyup.enter.native="initFun" />
 
-        <label style="margin-right: 10px; margin-left: 20px">菜品分类：</label>
+        <label>菜品分类：</label>
         <el-select v-model="categoryId"
                    style="width: 14%"
                    placeholder="请选择"
@@ -22,7 +28,7 @@
                      :value="item.value" />
         </el-select>
 
-        <label style="margin-right: 10px; margin-left: 20px">售卖状态：</label>
+        <label>售卖状态：</label>
         <el-select v-model="dishStatus"
                    style="width: 14%"
                    placeholder="请选择"
@@ -49,7 +55,6 @@
             >批量停售</span
           > -->
           <el-button type="primary"
-                     style="margin-left: 15px"
                      @click="addDishtype('add')">
             + 新建菜品
           </el-button>
@@ -335,21 +340,32 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .dashboard {
   &-container {
-    margin: 30px;
+    margin: 24px;
+
     .container {
-      background: #fff;
       position: relative;
       z-index: 1;
-      padding: 30px 28px;
-      border-radius: 4px;
-      //查询黑色按钮样式
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+
       .normal-btn {
-        background: #333333;
-        color: white;
+        color: #ffffff;
+        background: $primary;
+        border-color: $primary;
         margin-left: 20px;
+
+        &:hover,
+        &:focus {
+          color: #ffffff;
+          background: $primary-hover;
+          border-color: $primary-hover;
+        }
       }
       .tableBar {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
 
         .tableLab {
           display: inline-block;
@@ -365,12 +381,13 @@ export default class extends Vue {
       }
       .tableBox {
         width: 100%;
-        border: 1px solid $gray-5;
-        border-bottom: 0;
+        border: 0;
+        border-radius: 12px;
+        overflow: hidden;
       }
       .pageList {
         text-align: center;
-        margin-top: 30px;
+        margin-top: 24px;
       }
     }
   }

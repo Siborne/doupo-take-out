@@ -262,17 +262,17 @@ export default class extends Vue {
   }
   span,
   .tit {
-    color: #333;
+    color: $text;
   }
   .leftCont {
     display: flex;
-    border-right: solid 1px #efefef;
+    border-right: solid 1px $gray-5;
     width: 60%;
     padding: 15px;
     .tabBut {
       width: 110px;
       font-weight: bold;
-      border-right: solid 2px #f4f4f4;
+      border-right: solid 2px $gray-5;
       span {
         display: block;
         text-align: center;
@@ -300,10 +300,10 @@ export default class extends Vue {
       height: 400px;
       overflow-y: scroll;
       .table {
-        border: solid 1px #f4f4f4;
-        border-bottom: solid 1px #f4f4f4;
+        border: solid 1px $gray-5;
+        border-bottom: solid 1px $gray-5;
         .items {
-          border-bottom: solid 1px #f4f4f4;
+          border-bottom: solid 1px $gray-5;
           padding: 0 10px;
           display: flex;
           .el-checkbox,
@@ -342,10 +342,10 @@ export default class extends Vue {
       padding: 0 10px;
       margin-bottom: 20px;
       border-radius: 6px;
-      color: #818693;
+      color: $gray-2;
       span:first-child {
         text-align: left;
-        color: #20232a;
+        color: $gray-1;
         flex: 70%;
       }
       .price {

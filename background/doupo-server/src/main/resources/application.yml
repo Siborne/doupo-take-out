@@ -6,6 +6,10 @@ spring:
     active: dev
   main:
     allow-circular-references: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
   datasource:
     druid:
       driver-class-name: ${doupo.datasource.driver-class-name}
@@ -35,6 +39,8 @@ logging:
         controller: info
 
 doupo:
+  seed:
+    enabled: true
   jwt:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: doupo-takeout-admin-Siborne

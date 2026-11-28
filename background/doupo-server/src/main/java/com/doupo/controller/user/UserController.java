@@ -41,6 +41,19 @@ public class UserController {
     public Result<UserLoginVO> login(@RequestBody UserLoginDTO userLoginDTO){
         log.info("微信用户登录：{}", userLoginDTO);
 
+        // H5 本地预览：后端未配置微信小程序凭据时生成演示用户，不调用微信接口
+        if (userLoginDTO.getCode() != null && userLoginDTO.getCode().startsWith("demo:")) {
+            User demoUser = userService.demoLogin(userLoginDTO.getCode().substring("demo:".length()));
+            Map<String, Object> demoClaims = new HashMap<>();
+            demoClaims.put(JwtClaimsConstant.USER_ID, demoUser.getId());
+            String demoTicket = JwtUtil.createJWT(jwtProperties.getUserSecretKey(), jwtProperties.getUserTtl(), demoClaims);
+            return Result.success(UserLoginVO.builder()
+                    .id(demoUser.getId())
+                    .openid(demoUser.getOpenid())
+                    .token(demoTicket)
+                    .build());
+        }
+
         //微信登录
         User user = userService.wxLogin(userLoginDTO);
 

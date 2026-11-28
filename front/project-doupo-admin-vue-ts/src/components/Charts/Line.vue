@@ -39,7 +39,7 @@ export default class extends mixins(ResizeMixin) {
                     'textStyle': {
                         'fontWeight': 'normal',
                         'fontSize': 16,
-                        'color': '#000'
+                        'color': '#0f172a'
                     },
                     'left': '1%'
                 },
@@ -56,7 +56,7 @@ export default class extends mixins(ResizeMixin) {
                     'right': '4%',
                     'textStyle': {
                         'fontSize': 12,
-                        'color': '#000'
+                        'color': '#64748b'
                     }
                 },
                 'grid': {
@@ -71,7 +71,7 @@ export default class extends mixins(ResizeMixin) {
                     'boundaryGap': false,
                     'axisLine': {
                         'lineStyle': {
-                            'color': '#57617B'
+                            'color': '#e2e8f0'
                         }
                     },
                     'axisLabel': {
@@ -88,7 +88,7 @@ export default class extends mixins(ResizeMixin) {
                     },
                     'axisLine': {
                         'lineStyle': {
-                            'color': '#57617B'
+                            'color': '#e2e8f0'
                         }
                     },
                     'axisLabel': {
@@ -97,7 +97,7 @@ export default class extends mixins(ResizeMixin) {
                     },
                     'splitLine': {
                         'lineStyle': {
-                            'color': '#EEF3F8'
+                            'color': '#eef2f7'
                         }
                     }
                 }],
@@ -114,17 +114,17 @@ export default class extends mixins(ResizeMixin) {
                     'areaStyle': {
                         'color': new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
                             'offset': 0,
-                            'color': 'rgba(255, 140, 54, 0.3)'
+                            'color': 'rgba(37, 99, 235, 0.3)'
                         }, {
                             'offset': 0.8,
-                            'color': 'rgba(255, 140, 54, 0)'
+                            'color': 'rgba(37, 99, 235, 0)'
                         }], false),
                         'shadowColor': 'rgba(0, 0, 0, 0.1)',
                         'shadowBlur': 10
                     },
                     'itemStyle': {
-                        'color': '#FF783D',
-                        'borderColor': '#FF783D',
+                        'color': '#2563eb',
+                        'borderColor': '#2563eb',
                         'borderWidth': 12
                     },
                     'data': [220, 182, 191, 134, 150, 120, 110, 125, 145, 122, 165, 122]

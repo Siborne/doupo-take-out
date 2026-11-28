@@ -21,7 +21,7 @@
       </p>
     </div>
     <el-button
-      icon="iconfont icon-download"
+      icon="el-icon-download"
       class="right-el-button"
       @click="handleExport"
       >数据导出</el-button

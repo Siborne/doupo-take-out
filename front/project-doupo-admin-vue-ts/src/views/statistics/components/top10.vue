@@ -30,9 +30,10 @@ export default class extends Vue {
       tooltip: {
         trigger: 'axis',
         backgroundColor: '#fff', //背景颜色（此时为默认色）
-        borderRadius: 2, //边框圆角
+        borderRadius: 8, //边框圆角
+        borderColor: '#e2e8f0',
         textStyle: {
-          color: '#333', //字体颜色
+          color: '#334155', //字体颜色
           fontSize: 12, //字体大小
           fontWeight: 300,
         },
@@ -61,7 +62,7 @@ export default class extends Vue {
         // interval: 100,
         axisLabel: {
           textStyle: {
-            color: '#666',
+            color: '#64748b',
             fontSize: '12px',
           },
           // formatter: "{value} ml",//单位
@@ -74,38 +75,38 @@ export default class extends Vue {
           type: 'bar',
           showBackground: true,
           backgroundStyle: {
-            color: '#F3F4F7',
+            color: '#f4f7fb',
           },
           barWidth: 20,
           barGap: '80%' /*多个并排柱子设置柱子之间的间距*/,
           barCategoryGap: '80%' /*多个并排柱子设置柱子之间的间距*/,
 
           itemStyle: {
-            emphasis: {
-              barBorderRadius: 30,
+            barBorderRadius: [0, 10, 10, 0], // 圆角
+            color: new echarts.graphic.LinearGradient( // 渐变色
+              1,
+              0,
+              0,
+              0, // 渐变色的起止位置, 右/下/左/上
+              [
+                // offset 位置
+                { offset: 0, color: '#1d4ed8' },
+                { offset: 1, color: '#60a5fa' },
+              ]
+            ),
+          },
+          emphasis: {
+            itemStyle: {
+              barBorderRadius: [0, 10, 10, 0],
             },
-            normal: {
-              barBorderRadius: [0, 10, 10, 0], // 圆角
-              color: new echarts.graphic.LinearGradient( // 渐变色
-                1,
-                0,
-                0,
-                0, // 渐变色的起止位置, 右/下/左/上
-                [
-                  // offset 位置
-                  { offset: 0, color: '#FFBD00' },
-                  { offset: 1, color: '#FFD000' },
-                ]
-              ),
-              label: {
-                //内容样式
-                show: true,
-                formatter: '{@score}',
-                color: '#333',
-                // position: "insideLeft", //内部左对齐
-                position: ['8', '5'], //自定义位置第一个参数为x轴方向，第二个参数为y轴方向，左上角为起点，向右向下为正数，向上向左为负数
-              },
-            },
+          },
+          label: {
+            //内容样式
+            show: true,
+            formatter: '{@score}',
+            color: '#0f172a',
+            // position: "insideLeft", //内部左对齐
+            position: ['8', '5'], //自定义位置第一个参数为x轴方向，第二个参数为y轴方向，左上角为起点，向右向下为正数，向上向左为负数
           },
           // label: {
           //   show: true,

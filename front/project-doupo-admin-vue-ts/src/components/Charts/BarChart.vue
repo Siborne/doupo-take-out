@@ -82,7 +82,7 @@ export default class extends mixins(ResizeMixin) {
                     'itemStyle': {
                         'normal': {
                             'color': function (params:any) {
-                                var colorList = ['#389BFF', '#00c3ff', '#52C41A', '#08979C', '#597EF7', '#B37FEB','#FF7875', '#5CDBD3', '#FFC53D'];
+                                var colorList = ['#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#1d4ed8', '#1e40af', '#dbeafe', '#bfdbfe', '#eff6ff'];
                                 return colorList[params.dataIndex];
                             }
                         }

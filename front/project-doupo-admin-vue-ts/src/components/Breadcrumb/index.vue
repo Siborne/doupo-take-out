@@ -97,7 +97,7 @@ export default class extends Vue {
   margin-left: 8px;
 
   .no-redirect {
-    color: #97a8be;
+    color: $gray-2;
     cursor: text;
   }
 }

@@ -7,7 +7,10 @@ module.exports = {
   //'lintOnSave': process.env.NODE_ENV === 'development',
   'lintOnSave': false,
   'pwa': {
-    'name': name
+    'name': name,
+    'themeColor': '#2563eb',
+    'msTileColor': '#2563eb',
+    'appleMobileWebAppStatusBarStyle': 'black-translucent'
   },
   'pluginOptions': {
     'style-resources-loader': {

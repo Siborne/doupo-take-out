@@ -61,6 +61,21 @@ public class IserServoceImpl implements UserService {
         return user;
     }
 
+    @Override
+    public User demoLogin(String name) {
+        String openid = "demo_" + (name == null || name.isEmpty() ? "guest" : name.replaceAll("[^A-Za-z0-9_-]", ""));
+        User user = userMapper.getByOpenid(openid);
+        if (user == null) {
+            user = User.builder()
+                    .openid(openid)
+                    .name("演示用户")
+                    .createTime(LocalDateTime.now())
+                    .build();
+            userMapper.insert(user);
+        }
+        return user;
+    }
+
     /**
      * 获取微信用户openid
      *

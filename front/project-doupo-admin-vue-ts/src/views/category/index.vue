@@ -1,9 +1,14 @@
 <template>
   <div class="dashboard-container">
+    <div class="page-heading">
+      <div>
+        <h1>分类管理</h1>
+        <p>管理菜品与套餐分类</p>
+      </div>
+    </div>
     <div class="container">
-      <div class="tableBar"
-           style="display: inline-block; width: 100%">
-        <label style="margin-right: 10px">分类名称：</label>
+      <div class="tableBar">
+        <label>分类名称：</label>
         <el-input v-model="name"
                   placeholder="请填写分类名称"
                   style="width: 15%"
@@ -11,7 +16,7 @@
                   @clear="init"
                   @keyup.enter.native="init" />
 
-        <label style="margin-right: 5px; margin-left: 20px">分类类型：</label>
+        <label>分类类型：</label>
         <el-select v-model="categoryType"
                    placeholder="请选择"
                    clearable
@@ -23,23 +28,22 @@
                      :value="item.value" />
         </el-select>
 
-        <div style="float: right">
+        <el-button class="normal-btn continue"
+                   @click="init(true)">
+          查询
+        </el-button>
+
+        <div class="tableLab">
           <el-button type="primary"
                      class="continue"
                      @click="addClass('class')">
             + 新增菜品分类
           </el-button>
           <el-button type="primary"
-                     style="margin-left:20px"
                      @click="addClass('meal')">
             + 新增套餐分类
           </el-button>
         </div>
-
-        <el-button class="normal-btn continue"
-                   @click="init(true)">
-          查询
-        </el-button>
       </div>
       <el-table v-if="tableData.length"
                 :data="tableData"
@@ -67,7 +71,7 @@
         <el-table-column prop="updateTime"
                          label="操作时间" />
         <el-table-column label="操作"
-                         width="200"
+                         width="240"
                          align="center">
           <template slot-scope="scope">
             <el-button type="text"
@@ -422,45 +426,46 @@ export default class extends Vue {
 <style lang="scss" scoped>
 .dashboard {
   &-container {
-    margin: 30px;
+    margin: 24px;
 
     .container {
-      background: #fff;
       position: relative;
       z-index: 1;
-      padding: 30px 28px;
-      border-radius: 4px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #e8eef6;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 
       .tableBar {
-        display: flex;
-        margin-bottom: 20px;
-        justify-content: space-between;
+        margin-bottom: 18px;
       }
 
       .tableBox {
         width: 100%;
-        border: 1px solid $gray-5;
-        border-bottom: 0;
+        border: 0;
+        border-radius: 12px;
+        overflow: hidden;
       }
 
       .pageList {
         text-align: center;
-        margin-top: 30px;
+        margin-top: 24px;
       }
-      //查询黑色按钮样式
       .normal-btn {
-        background: #333333;
-        color: white;
+        color: #ffffff;
+        background: $primary;
+        border-color: $primary;
         margin-left: 20px;
+
+        &:hover,
+        &:focus {
+          color: #ffffff;
+          background: $primary-hover;
+          border-color: $primary-hover;
+        }
       }
     }
   }
 }
-</style>
-<style lang='scss'>
-// .customClass {
-//   .el-button--primary {
-//     background-color: #00c3ff !important ;
-//   }
-// }
 </style>
