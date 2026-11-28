@@ -1,0 +1,91 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "斗破快送"
+      }
+    },
+    {
+      "path": "pages/order/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "提交订单"
+      }
+    },
+    {
+      "path": "pages/orderDetails/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "订单详情"
+      }
+    },
+    {
+      "path": "pages/pay/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "支付订单"
+      }
+    },
+    {
+      "path": "pages/success/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "支付成功"
+      }
+    },
+    {
+      "path": "pages/orderList/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "历史订单"
+      }
+    },
+    {
+      "path": "pages/address/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "地址管理"
+      }
+    },
+    {
+      "path": "pages/addressEdit/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "新增收货地址"
+      }
+    },
+    {
+      "path": "pages/remark/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "订单备注"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "个人中心"
+      }
+    },
+    {
+      "path": "pages/offline/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "网络异常"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "斗破快送",
+    "navigationBarBackgroundColor": "#2563eb",
+    "backgroundColor": "#F4F7FB"
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {}
+  }
+}

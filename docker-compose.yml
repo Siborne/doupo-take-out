@@ -58,7 +58,7 @@ services:
     environment:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: dev
-      DOUPO_CORS_ALLOWED_ORIGIN_PATTERNS: "http://localhost:[*],http://127.0.0.1:[*]"
+      DOUPO_CORS_ALLOWED_ORIGIN_PATTERNS: "${DOUPO_CORS_ALLOWED_ORIGIN_PATTERNS:-http://localhost:[*],http://127.0.0.1:[*]}"
 
       DOUPO_DATASOURCE_HOST: mysql
       DOUPO_DATASOURCE_PORT: "3306"

@@ -37,6 +37,14 @@
 ## 项目预览
 
 <p align="center">
+  <img src="front/doupo-uni/docs/screens/home.png" alt="斗破快送点餐首页" width="19%" />
+  <img src="front/doupo-uni/docs/screens/order.png" alt="确认订单" width="19%" />
+  <img src="front/doupo-uni/docs/screens/pay.png" alt="收银台" width="19%" />
+  <img src="front/doupo-uni/docs/screens/order-list.png" alt="历史订单" width="19%" />
+  <img src="front/doupo-uni/docs/screens/profile.png" alt="个人中心" width="19%" />
+</p>
+
+<p align="center">
   <img src="images/1.workSpace.png" alt="工作台" width="32%" />
   <img src="images/2.dateView.png" alt="数据统计" width="32%" />
   <img src="images/3.orderManger.png" alt="订单管理" width="32%" />
@@ -111,7 +119,7 @@
 | 层级 | 技术 |
 | --- | --- |
 | 管理后台 | Vue 2.6、TypeScript、Element UI、ECharts 5、Vue Router、Vuex、Axios、Vue CLI 3 |
-| 用户端 | uni-app 构建的微信小程序 |
+| 用户端 | uni-app 3 + Vue 3 + TypeScript，支持 H5 与微信小程序双端 |
 | 后端 | Spring Boot 2.7.3、Spring MVC、Spring Task、Spring Cache、MyBatis、PageHelper、JWT |
 | 实时通信 | WebSocket（来单提醒、催单） |
 | 数据与缓存 | MySQL、Redis、Druid、Spring Data Redis |
@@ -130,7 +138,8 @@ doupo-take-out/
 │   └── doupo-server/                    # Controller、Service、Mapper、任务、WebSocket
 ├── front/
 │   ├── project-doupo-admin-vue-ts/      # 商家管理后台（Vue 2 + TypeScript）
-│   ├── mp-weixin/                       # 微信小程序构建产物（uni-app）
+│   ├── doupo-uni/                       # 用户端 uni-app 源工程（H5 / 微信小程序）
+│   ├── mp-weixin/                       # 旧版 uni-app 构建产物（仅作对照）
 │   └── nginx-1.20.2/                    # Nginx 配置与静态资源目录
 ├── landing/                             # 宣传落地页（Vue 3 + Vite）
 ├── database/
@@ -291,16 +300,36 @@ npm run serve
 
 > 如果使用 Node.js 17+ 遇到 OpenSSL 相关构建错误，可切换到 Node.js 16，或设置 `NODE_OPTIONS=--openssl-legacy-provider` 后重试。
 
-### 8. 运行微信小程序
+### 8. 运行用户端 H5
 
-1. 使用微信开发者工具导入 `front/mp-weixin`。
-2. 将 `project.config.json` 中的 AppID 替换为自己的小程序 AppID，或使用测试号。
-3. 在开发者工具的“本地设置”中勾选“不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书”。
-4. 小程序默认请求 `http://localhost:8080`，配置位置在 `front/mp-weixin/common/vendor.js` 的 `baseUrl`。
+用户端源码位于 `front/doupo-uni`，沿用管理端的现代蓝色设计体系（主色 `#2563eb`）。
 
-> `front/mp-weixin` 是 uni-app 的构建产物。修改业务逻辑后，需要在对应的 uni-app 源工程中重新构建。真机调试时，后端需使用 HTTPS 域名并加入小程序 request 合法域名。
+```bash
+cd front/doupo-uni
+npm install
+npm run dev:h5
+```
 
-### 9. 启动宣传落地页
+访问 `http://localhost:5174`。
+
+- 默认请求 `http://localhost:8080`，可通过 `VITE_API_BASE_URL` 覆盖
+- 本地调试可使用 `http://localhost:5174/?demo=1#/pages/index/index` 进入演示账号
+- 生产构建：`npm run build:h5`，产物位于 `dist/build/h5`
+- 生产部署需在 `DOUPO_CORS_ALLOWED_ORIGIN_PATTERNS` 中加入 H5 站点域名
+
+### 9. 编译用户端微信小程序
+
+```bash
+cd front/doupo-uni
+npm run build:mp-weixin
+```
+
+1. 使用微信开发者工具导入 `front/doupo-uni/dist/build/mp-weixin`。
+2. 在 `src/manifest.json` 的 `mp-weixin.appid` 中填写自己的小程序 AppID，或使用测试号。
+3. 在开发者工具的「本地设置」中勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」。
+4. 真机调试时，后端需使用 HTTPS 域名并加入小程序 request 合法域名。
+
+### 10. 启动宣传落地页
 
 ```bash
 cd landing
@@ -397,7 +426,7 @@ SQL 脚本中的管理员密码只是占位值，请先运行 `tools/init-admin`
 
 **小程序请求失败**
 
-开发者工具中确认已关闭合法域名校验；真机调试需将后端部署到 HTTPS 域名，并修改 `front/mp-weixin/common/vendor.js` 中的 `baseUrl`。
+开发者工具中确认已关闭合法域名校验；真机调试需将后端部署到 HTTPS 域名，并在 `front/doupo-uni/.env.local` 中配置 `VITE_API_BASE_URL` 后重新构建小程序。
 
 **图片上传或支付失败**
 
