@@ -30,7 +30,7 @@ const messages = {
         { title: '数据分析', desc: 'ECharts 可视化报表，营业额、用户数量、订单趋势一目了然' },
         { title: '实时推送', desc: 'WebSocket 实时来单提醒、催单通知，不错过任何一笔订单' },
         { title: '安全认证', desc: 'JWT Token 认证授权，员工权限分级管理，数据安全保障' },
-        { title: '云端存储', desc: '阿里云 OSS 对象存储，菜品图片、报表文件安全可靠' }
+        { title: '对象存储', desc: 'SeaweedFS 对象存储，菜品图片集中管理，随服务一键部署' }
       ]
     },
     tech: {
@@ -46,6 +46,7 @@ const messages = {
         { name: 'MyBatis', desc: 'ORM 框架' },
         { name: 'MySQL', desc: '关系型数据库' },
         { name: 'Redis', desc: '缓存数据库' },
+        { name: 'SeaweedFS', desc: '图片对象存储' },
         { name: 'WebSocket', desc: '实时通信' },
         { name: 'JWT', desc: '身份认证' },
         { name: 'Nginx', desc: '反向代理' },
@@ -59,7 +60,7 @@ const messages = {
         server: '服务端',
         serverDesc: 'Spring Boot',
         data: '数据层',
-        dataDesc: 'MySQL + Redis'
+        dataDesc: 'MySQL + Redis + SeaweedFS'
       },
       groups: {
         frontend: '前端',
@@ -109,7 +110,7 @@ const messages = {
       resources: '资源',
       items: {
         features: ['微信小程序点餐', '管理后台系统', '数据统计分析'],
-        tech: ['Vue 3 + TypeScript', 'Spring Boot', 'MySQL + Redis'],
+        tech: ['Vue 3 + TypeScript', 'Spring Boot', 'MySQL + Redis + SeaweedFS'],
         resources: ['GitHub', '快速开始', '界面预览']
       }
     }
@@ -143,7 +144,7 @@ const messages = {
         { title: 'Data Analytics', desc: 'ECharts visualization for revenue, user count, and order trends' },
         { title: 'Real-time Notifications', desc: 'WebSocket for instant order alerts and customer follow-ups' },
         { title: 'Secure Authentication', desc: 'JWT Token authorization with role-based access control' },
-        { title: 'Cloud Storage', desc: 'Alibaba Cloud OSS for dish images and report files' }
+        { title: 'Object Storage', desc: 'SeaweedFS object storage keeps dish images centralized and easy to deploy' }
       ]
     },
     tech: {
@@ -159,6 +160,7 @@ const messages = {
         { name: 'MyBatis', desc: 'ORM Framework' },
         { name: 'MySQL', desc: 'Relational Database' },
         { name: 'Redis', desc: 'Cache Database' },
+        { name: 'SeaweedFS', desc: 'Image Object Storage' },
         { name: 'WebSocket', desc: 'Real-time Communication' },
         { name: 'JWT', desc: 'Authentication' },
         { name: 'Nginx', desc: 'Reverse Proxy' },
@@ -172,7 +174,7 @@ const messages = {
         server: 'Server',
         serverDesc: 'Spring Boot',
         data: 'Database',
-        dataDesc: 'MySQL + Redis'
+        dataDesc: 'MySQL + Redis + SeaweedFS'
       },
       groups: {
         frontend: 'Frontend',

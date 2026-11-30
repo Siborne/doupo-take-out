@@ -37,6 +37,7 @@ const techIcons = [
   'database',
   'table-cells',
   'bolt',
+  'cloud',
   'arrows-right-left',
   'key',
   'globe-alt',
@@ -51,9 +52,9 @@ const arch = [
 ]
 
 const techGroups = [
-  { key: 'frontend', items: [0, 1, 2, 3, 11] },
-  { key: 'backend', items: [4, 5, 8, 9] },
-  { key: 'data', items: [6, 7, 10] }
+  { key: 'frontend', items: [0, 1, 2, 3, 12] },
+  { key: 'backend', items: [4, 5, 9, 10] },
+  { key: 'data', items: [6, 7, 8, 11] }
 ]
 
 const screenshots = [

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/sync-images.mjs",
     "build": "vite build",
+    "sync:images": "node scripts/sync-images.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
