@@ -18,7 +18,7 @@
 
 斗破快送是一套前后端分离的餐饮外卖系统，包含**商家管理后台**、**微信小程序**、**Spring Boot 后端服务**和**宣传落地页**。系统覆盖菜单维护、购物车、下单支付、接单派送、订单统计等主要业务链路，适合用于全栈项目学习、课程设计或二次开发。
 
-> 微信登录、微信支付、阿里云 OSS 等外部能力需要自行申请并配置相应凭据。未配置时，管理后台的主体功能仍可运行，相关外部能力会受限。
+> 微信登录、微信支付等外部能力需要自行申请并配置相应凭据；图片存储使用 Docker 内置的 SeaweedFS，无需再申请 OSS。未配置微信能力时，管理后台的主体功能仍可运行。
 
 ## 目录
 
@@ -101,14 +101,16 @@
 </p>
 
 ```text
-管理后台 Vue 2 + Element UI ─┐
-                             ├── Nginx ── Spring Boot REST API ── MySQL
-微信小程序（uni-app）─────────┘              │
-                                            ├── Redis
-                                            ├── WebSocket
-                                            ├── 阿里云 OSS
-                                            └── 微信支付 API v3
+管理后台 Web（Vue 2 + Element UI）──┐
+用户端 H5（uni-app + Vue 3）───────┼── Nginx ── Spring Boot REST API ── MySQL
+微信小程序（uni-app + Vue 3）──────┘              │
+                                                 ├── Redis
+                                                 ├── SeaweedFS（S3 图片对象存储）
+                                                 ├── WebSocket
+                                                 └── 微信支付 API v3
 ```
+
+MySQL、Redis、SeaweedFS 与后端由 `docker-compose.yml` 统一编排，首次启动会自动建表、导入预置图片和演示数据。
 
 <p align="center">
   <img src="images/3.png" alt="技术架构" width="92%" />
@@ -123,10 +125,13 @@
 | 后端 | Spring Boot 2.7.3、Spring MVC、Spring Task、Spring Cache、MyBatis、PageHelper、JWT |
 | 实时通信 | WebSocket（来单提醒、催单） |
 | 数据与缓存 | MySQL、Redis、Druid、Spring Data Redis |
-| 外部服务 | 阿里云 OSS、微信登录、微信支付 API v3 |
+| 对象存储 | SeaweedFS（S3 兼容，Docker 部署，图片元数据存 MySQL） |
+| 外部服务 | 微信登录、微信支付 API v3 |
 | 接口文档 | Knife4j / Swagger 2 |
 | 宣传落地页 | Vue 3.4、Vite 5、TypeScript、Tailwind CSS 3、vue-i18n、Swiper |
-| 部署与工具 | Nginx、GitHub Actions、Maven、Git |
+| 部署与工具 | Docker / Compose、Nginx、GitHub Actions、Maven、Git |
+
+> 仓库根目录提供 `docker-compose.yml`，可一键启动 MySQL、Redis、SeaweedFS 与后端；首次启动会自动建表、导入预置图片和演示数据。
 
 ## 项目结构
 
@@ -246,11 +251,11 @@ doupo:
     port: 6379
     password: ${REDIS_PASSWORD:}
     database: 0
-  alioss:
-    endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
-    access-key-id: ${ALIYUN_OSS_ACCESS_KEY_ID:changeme}
-    access-key-secret: ${ALIYUN_OSS_ACCESS_KEY_SECRET:changeme}
-    bucket-name: ${ALIYUN_OSS_BUCKET:doupo-take-out}
+  minio:
+    endpoint: ${DOUPO_MINIO_ENDPOINT:http://localhost:8333}
+    access-key: ${DOUPO_MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${DOUPO_MINIO_SECRET_KEY:minioadmin123}
+    bucket: ${DOUPO_MINIO_BUCKET:doupo-images}
   wechat:
     appid: ${WECHAT_APPID:changeme}
     secret: ${WECHAT_APP_SECRET:changeme}
@@ -267,7 +272,7 @@ doupo:
     ak: ${BAIDU_AK:changeme}
 ```
 
-不使用图片上传、微信登录或支付时，可以保留占位值；使用对应功能前需替换为真实配置。
+图片上传依赖 S3 兼容对象存储（Docker 中为 SeaweedFS，默认 S3 端口 `8333`）；微信登录或支付不使用时可保留占位值。
 
 ### 6. 启动后端
 
@@ -402,7 +407,7 @@ http://localhost:8080/doc.html
 
 ## 配置与安全
 
-- `application-dev.yml` 已加入 `.gitignore`，不要将数据库密码、OSS 密钥、微信支付证书等敏感信息提交到仓库。
+- `application-dev.yml` 已加入 `.gitignore`，不要将数据库密码、对象存储密钥、微信支付证书等敏感信息提交到仓库。
 - 生产环境请修改 `application.yml` 中默认的 JWT 密钥，并使用独立的高强度密钥。
 - 管理员密码使用 MD5 加盐存储，盐随密码记录保存；可在初始化工具中随时更换盐并重新写入管理员。
 - MD5 仅用于兼容项目现有方案，不建议用于新的生产系统；生产环境建议迁移到 BCrypt 或 Argon2。
@@ -430,7 +435,7 @@ SQL 脚本中的管理员密码只是占位值，请先运行 `tools/init-admin`
 
 **图片上传或支付失败**
 
-检查阿里云 OSS、微信登录和微信支付配置是否完整，相关密钥、商户号、证书路径和回调地址是否正确。
+检查 SeaweedFS 容器是否正常运行（S3 端口 `8333`）、对象存储连接配置是否正确，以及微信登录、微信支付的密钥、商户号、证书路径和回调地址是否完整。
 
 **Nginx 启动失败或页面 404**
 

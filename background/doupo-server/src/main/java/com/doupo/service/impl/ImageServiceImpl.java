@@ -5,6 +5,7 @@ import com.doupo.entity.Image;
 import com.doupo.exception.BaseException;
 import com.doupo.mapper.ImageMapper;
 import com.doupo.service.ImageService;
+import com.doupo.service.ImageStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 
 /**
- * 图片存储业务层
+ * 图片存储业务层：元数据存 MySQL，图片本体存 MinIO
  */
 @Service
 @Slf4j
@@ -24,6 +25,7 @@ public class ImageServiceImpl implements ImageService {
     private static final long MAX_SIZE = 5 * 1024 * 1024L;
 
     private final ImageMapper imageMapper;
+    private final ImageStorage imageStorage;
 
     @Override
     public String upload(MultipartFile file) {
@@ -41,16 +43,7 @@ public class ImageServiceImpl implements ImageService {
         }
 
         try {
-            Image image = Image.builder()
-                    .fileName(file.getOriginalFilename())
-                    .contentType(contentType)
-                    .fileSize(file.getSize())
-                    .data(file.getBytes())
-                    .createTime(LocalDateTime.now())
-                    .build();
-            imageMapper.insert(image);
-            log.info("图片已保存到数据库，id：{}，文件名：{}", image.getId(), image.getFileName());
-            return "/api/common/image/" + image.getId();
+            return save(file.getBytes(), file.getOriginalFilename(), contentType);
         } catch (IOException e) {
             log.error("图片读取失败", e);
             throw new BaseException(MessageConstant.UPLOAD_FAILED);
@@ -58,7 +51,34 @@ public class ImageServiceImpl implements ImageService {
     }
 
     @Override
+    public String save(byte[] data, String fileName, String contentType) {
+        if (data == null || data.length == 0) {
+            throw new BaseException(MessageConstant.UPLOAD_FAILED);
+        }
+
+        String objectKey = imageStorage.store(data, fileName, contentType);
+        Image image = Image.builder()
+                .fileName(fileName)
+                .contentType(contentType)
+                .fileSize((long) data.length)
+                .objectKey(objectKey)
+                .createTime(LocalDateTime.now())
+                .build();
+        imageMapper.insert(image);
+        log.info("图片已保存到 MinIO，id：{}，object：{}", image.getId(), objectKey);
+        return "/api/common/image/" + image.getId();
+    }
+
+    @Override
     public Image getById(Long id) {
-        return imageMapper.getById(id);
+        Image image = imageMapper.getById(id);
+        if (image == null) {
+            return null;
+        }
+        // 兼容尚未迁移的历史数据（图片仍在数据库中）
+        if (image.getObjectKey() != null && !image.getObjectKey().isEmpty()) {
+            image.setData(imageStorage.load(image.getObjectKey()));
+        }
+        return image;
     }
 }

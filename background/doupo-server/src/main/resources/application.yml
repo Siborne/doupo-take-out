@@ -41,6 +41,11 @@ logging:
 doupo:
   seed:
     enabled: true
+  minio:
+    endpoint: ${DOUPO_MINIO_ENDPOINT:http://localhost:8333}
+    access-key: ${DOUPO_MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${DOUPO_MINIO_SECRET_KEY:minioadmin123}
+    bucket: ${DOUPO_MINIO_BUCKET:doupo-images}
   jwt:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: doupo-takeout-admin-Siborne

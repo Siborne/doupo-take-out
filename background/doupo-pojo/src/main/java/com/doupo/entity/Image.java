@@ -30,6 +30,9 @@ public class Image implements Serializable {
     //文件大小（字节）
     private Long fileSize;
 
+    //对象存储中的对象键
+    private String objectKey;
+
     //图片二进制数据
     private byte[] data;
 

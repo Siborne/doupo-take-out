@@ -5,12 +5,15 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Component;
+
+import com.doupo.service.ImageService;
 
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -26,6 +29,7 @@ import java.util.Map;
  */
 @Component
 @Slf4j
+@Order(1)
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "doupo.seed.enabled", havingValue = "true", matchIfMissing = true)
 public class SeedDataInitializer implements ApplicationRunner {
@@ -41,6 +45,7 @@ public class SeedDataInitializer implements ApplicationRunner {
     };
 
     private final JdbcTemplate jdbcTemplate;
+    private final ImageService imageService;
 
     @Override
     public void run(ApplicationArguments args) {
@@ -68,7 +73,8 @@ public class SeedDataInitializer implements ApplicationRunner {
                 "file_name varchar(255) DEFAULT NULL," +
                 "content_type varchar(100) NOT NULL," +
                 "file_size bigint NOT NULL," +
-                "data longblob NOT NULL," +
+                "object_key varchar(255) DEFAULT NULL," +
+                "data longblob NULL," +
                 "create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP," +
                 "PRIMARY KEY (id)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
@@ -78,6 +84,22 @@ public class SeedDataInitializer implements ApplicationRunner {
                 "created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP," +
                 "PRIMARY KEY (name)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+        Integer objectKeyColumn = jdbcTemplate.queryForObject(
+                "select count(*) from information_schema.columns where table_schema = database() " +
+                        "and table_name = 'image_store' and column_name = 'object_key'",
+                Integer.class);
+        if (objectKeyColumn == null || objectKeyColumn == 0) {
+            jdbcTemplate.execute("alter table image_store add column object_key varchar(255) null after file_size");
+        }
+
+        String dataNullable = jdbcTemplate.queryForObject(
+                "select is_nullable from information_schema.columns where table_schema = database() " +
+                        "and table_name = 'image_store' and column_name = 'data'",
+                String.class);
+        if ("NO".equalsIgnoreCase(dataNullable)) {
+            jdbcTemplate.execute("alter table image_store modify column data longblob null");
+        }
     }
 
     private Map<String, String> seedImages() throws Exception {
@@ -96,8 +118,7 @@ public class SeedDataInitializer implements ApplicationRunner {
                 data = inputStream.readAllBytes();
             }
 
-            Long imageId = insertImage(fileName, data);
-            String url = "/api/common/image/" + imageId;
+            String url = imageService.save(data, fileName, "image/jpeg");
             urls.put(fileName, url);
 
             if (fileName.startsWith("dish_")) {
@@ -106,27 +127,6 @@ public class SeedDataInitializer implements ApplicationRunner {
             }
         }
         return urls;
-    }
-
-    private Long insertImage(String fileName, byte[] data) {
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcTemplate.update(connection -> {
-            PreparedStatement statement = connection.prepareStatement(
-                    "insert into image_store(file_name, content_type, file_size, data, create_time) " +
-                            "values(?, ?, ?, ?, now())",
-                    Statement.RETURN_GENERATED_KEYS);
-            statement.setString(1, fileName);
-            statement.setString(2, "image/jpeg");
-            statement.setLong(3, data.length);
-            statement.setBytes(4, data);
-            return statement;
-        }, keyHolder);
-
-        Number key = keyHolder.getKey();
-        if (key == null) {
-            throw new IllegalStateException("图片写入失败：" + fileName);
-        }
-        return key.longValue();
     }
 
     private void seedSetmeals(Map<String, String> imageUrls) {

@@ -12,15 +12,15 @@ public interface ImageMapper {
     /**
      * 保存图片
      */
-    @Insert("insert into image_store(file_name, content_type, file_size, data, create_time) " +
-            "values(#{fileName}, #{contentType}, #{fileSize}, #{data}, #{createTime})")
+    @Insert("insert into image_store(file_name, content_type, file_size, object_key, create_time) " +
+            "values(#{fileName}, #{contentType}, #{fileSize}, #{objectKey}, #{createTime})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insert(Image image);
 
     /**
      * 根据id查询图片
      */
-    @Select("select id, file_name, content_type, file_size, data, create_time " +
+    @Select("select id, file_name, content_type, file_size, object_key, data, create_time " +
             "from image_store where id = #{id}")
     Image getById(Long id);
 }

@@ -41,6 +41,20 @@ services:
       timeout: 5s
       retries: 10
 
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: doupo-seaweedfs
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+    ports:
+      - "8333:8333"
+      - "9333:9333"
+    volumes:
+      - doupo-seaweedfs-data:/data
+      - ./deploy/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+
   backend:
     build:
       context: ./background
@@ -53,6 +67,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      seaweedfs:
+        condition: service_started
     ports:
       - "8080:8080"
     environment:
@@ -71,6 +87,11 @@ services:
       DOUPO_REDIS_PORT: "6379"
       DOUPO_REDIS_PASSWORD: doupo123456
       DOUPO_REDIS_DATABASE: "0"
+
+      DOUPO_MINIO_ENDPOINT: http://seaweedfs:8333
+      DOUPO_MINIO_ACCESS_KEY: minioadmin
+      DOUPO_MINIO_SECRET_KEY: minioadmin123
+      DOUPO_MINIO_BUCKET: doupo-images
 
       DOUPO_ALIOSS_ENDPOINT: oss-cn-hangzhou.aliyuncs.com
       DOUPO_ALIOSS_ACCESS_KEY_ID: local-dev
@@ -93,3 +114,4 @@ services:
 volumes:
   doupo-mysql-data:
   doupo-redis-data:
+  doupo-seaweedfs-data:

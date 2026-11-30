@@ -11,6 +11,11 @@ public interface ImageService {
     String upload(MultipartFile file);
 
     /**
+     * 保存图片字节并返回访问地址
+     */
+    String save(byte[] data, String fileName, String contentType);
+
+    /**
      * 根据id查询图片
      */
     Image getById(Long id);
