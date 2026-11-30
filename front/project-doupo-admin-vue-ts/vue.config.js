@@ -43,6 +43,12 @@ module.exports = {
         pathRewrite:{
           '^/api':''
         }
+      },
+      '/ws': {
+        target: (process.env.VUE_APP_URL || '').replace(/\/admin\/?$/, ''),
+        ws: true,
+        secure: false,
+        changeOrigin: true
       }
     }
   },

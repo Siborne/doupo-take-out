@@ -107,7 +107,11 @@ import Password from '../components/password.vue'
 export default class extends Vue {
   private storeId = this.getStoreId
   private restKey: number = 0
-  private websocket = null
+  private websocket: WebSocket | null = null
+  private socketRetry = 0
+  private socketTimer: number | null = null
+  private socketErrorNotified = false
+  private socketClosedByUser = false
   private newOrder = ''
   private message = ''
   private audioIsPlaying = false
@@ -168,15 +172,12 @@ export default class extends Vue {
   onload() {
   }
   destroyed() {
-    this.websocket.close() //离开路由之后断开websocket连接
+    this.closeSocket() //离开路由之后断开websocket连接
   }
 
   // 添加新订单提示弹窗
   webSocket() {
     const that = this as any
-    let clientId = Math.random().toString(36).substr(2)
-    let socketUrl = process.env.VUE_APP_SOCKET_URL + clientId
-    console.log(socketUrl, 'socketUrl')
     if (typeof WebSocket == 'undefined') {
       that.$notify({
         title: '提示',
@@ -184,61 +185,143 @@ export default class extends Vue {
         type: 'warning',
         duration: 0,
       })
-    } else {
-      this.websocket = new WebSocket(socketUrl)
-      // 监听socket打开
-      this.websocket.onopen = function () {
-        console.log('浏览器WebSocket已打开')
-      }
-      // 监听socket消息接收
-      this.websocket.onmessage = function (msg) {
-        // 转换为json对象
-        that.$refs.audioVo.currentTime = 0
-        that.$refs.audioVo2.currentTime = 0
+      return
+    }
+    this.socketClosedByUser = false
+    this.connectSocket()
+  }
 
-        console.log(msg, JSON.parse(msg.data), 'msg')
-        // const h = this.$createElement
-        const jsonMsg = JSON.parse(msg.data)
-        if (jsonMsg.type === 1) {
-          that.$refs.audioVo.play()
-        } else if (jsonMsg.type === 2) {
-          that.$refs.audioVo2.play()
-        }
-        that.$notify({
-          title: jsonMsg.type === 1 ? '待接单' : '催单',
-          duration: 0,
-          dangerouslyUseHTMLString: true,
-          onClick: () => {
-            that.$router
-              .push(`/order?orderId=${jsonMsg.orderId}`)
-              .catch((err) => {
-                console.log(err)
-              })
-            setTimeout(() => {
-              location.reload()
-            }, 100)
-          },
-          // 这里也可以把返回信息加入到message中显示
-          message: `${
-            jsonMsg.type === 1
-              ? `<span>您有1个<span style=color:#2563eb>订单待处理</span>,${jsonMsg.content},请及时接单</span>`
-              : `${jsonMsg.content}<span style='color:#2563eb;cursor: pointer'>去处理</span>`
-          }`,
-        })
+  // 解析 WebSocket 地址：支持相对路径、绝对地址，自动跟随页面协议使用 ws/wss
+  private resolveSocketUrl(clientId: string): string {
+    const configured = (process.env.VUE_APP_SOCKET_URL || '').trim()
+    const pageScheme = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+
+    if (!configured) {
+      return `${pageScheme}//${window.location.host}/ws/${clientId}`
+    }
+
+    if (/^wss?:\/\//i.test(configured)) {
+      return configured + clientId
+    }
+
+    if (configured.startsWith('//')) {
+      return `${pageScheme}${configured}${clientId}`
+    }
+
+    const path = configured.startsWith('/') ? configured : `/${configured}`
+    return `${pageScheme}//${window.location.host}${path}${clientId}`
+  }
+
+  private connectSocket() {
+    const that = this as any
+    const clientId = Math.random().toString(36).substr(2)
+    const socketUrl = this.resolveSocketUrl(clientId)
+    console.log(socketUrl, 'socketUrl')
+
+    let socket: WebSocket
+    try {
+      socket = new WebSocket(socketUrl)
+    } catch (e) {
+      console.warn('WebSocket 连接创建失败', e)
+      this.scheduleReconnect()
+      return
+    }
+
+    this.websocket = socket
+
+    socket.onopen = () => {
+      console.log('浏览器WebSocket已打开')
+      this.socketRetry = 0
+      this.socketErrorNotified = false
+    }
+
+    socket.onmessage = (msg) => {
+      that.$refs.audioVo.currentTime = 0
+      that.$refs.audioVo2.currentTime = 0
+
+      let jsonMsg: any
+      try {
+        jsonMsg = JSON.parse(msg.data)
+      } catch (e) {
+        console.warn('无法解析实时消息', msg.data)
+        return
       }
-      // 监听socket错误
-      this.websocket.onerror = function () {
-        that.$notify({
-          title: '错误',
-          message: '服务器错误，无法接收实时报警信息',
-          type: 'error',
-          duration: 0,
-        })
+
+      if (jsonMsg.type === 1) {
+        that.$refs.audioVo.play()
+      } else if (jsonMsg.type === 2) {
+        that.$refs.audioVo2.play()
       }
-      // 监听socket关闭
-      this.websocket.onclose = function () {
-        console.log('WebSocket已关闭')
+      that.$notify({
+        title: jsonMsg.type === 1 ? '待接单' : '催单',
+        duration: 0,
+        dangerouslyUseHTMLString: true,
+        onClick: () => {
+          that.$router
+            .push(`/order?orderId=${jsonMsg.orderId}`)
+            .catch((err) => {
+              console.log(err)
+            })
+          setTimeout(() => {
+            location.reload()
+          }, 100)
+        },
+        message: `${
+          jsonMsg.type === 1
+            ? `<span>您有1个<span style=color:#2563eb>订单待处理</span>,${jsonMsg.content},请及时接单</span>`
+            : `${jsonMsg.content}<span style='color:#2563eb;cursor: pointer'>去处理</span>`
+        }`,
+      })
+    }
+
+    socket.onerror = () => {
+      // 连接失败由 onclose 统一安排重连，这里只在首次失败时提示，避免反复弹窗
+      if (this.socketErrorNotified) return
+      this.socketErrorNotified = true
+      that.$notify({
+        title: '错误',
+        message: '服务器错误，无法接收实时报警信息，正在自动重连…',
+        type: 'error',
+        duration: 5000,
+      })
+    }
+
+    socket.onclose = () => {
+      console.log('WebSocket已关闭')
+      if (this.websocket === socket) {
+        this.websocket = null
       }
+      this.scheduleReconnect()
+    }
+  }
+
+  // 断线自动重连，间隔逐次递增，最长 30 秒
+  private scheduleReconnect() {
+    if (this.socketClosedByUser) return
+    if (this.socketTimer !== null) return
+
+    const delay = Math.min(1000 * Math.pow(2, this.socketRetry), 30000)
+    this.socketRetry += 1
+    console.log(`WebSocket ${delay}ms 后重连`)
+
+    this.socketTimer = window.setTimeout(() => {
+      this.socketTimer = null
+      if (this.socketClosedByUser) return
+      this.connectSocket()
+    }, delay)
+  }
+
+  private closeSocket() {
+    this.socketClosedByUser = true
+    if (this.socketTimer !== null) {
+      clearTimeout(this.socketTimer)
+      this.socketTimer = null
+    }
+    if (this.websocket) {
+      const socket = this.websocket
+      this.websocket = null
+      socket.onclose = null
+      socket.close()
     }
   }
 
