@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { onLoad, onPullDownRefresh, onShow, onUnload } from '@dcloudio/uni-app'
+import { onLoad, onPullDownRefresh, onReachBottom, onShow, onUnload } from '@dcloudio/uni-app'
 import type { CartItem, Category, Dish, Setmeal } from '@/api'
 import { cartApi, catalogApi, userApi } from '@/api'
 import DpIcon from '@/components/DpIcon.vue'
@@ -10,7 +10,6 @@ import SpecSheet from '@/components/SpecSheet.vue'
 import SetmealSheet from '@/components/SetmealSheet.vue'
 import QuantityControl from '@/components/QuantityControl.vue'
 import BottomNav from '@/components/BottomNav.vue'
-import TabBarLink from '@/components/TabBarLink.vue'
 import SafeImage from '@/components/SafeImage.vue'
 import { ICONS } from '@/utils/icons'
 import {
@@ -35,7 +34,6 @@ import {
 
 const loading = ref(true)
 const refreshing = ref(false)
-const categories = ref<Category[]>([])
 const dishCategories = ref<Category[]>([])
 const setmealCategories = ref<Category[]>([])
 const activeCategoryId = ref<number>(0)
@@ -57,10 +55,11 @@ const loginLoading = ref(false)
 const searchFocus = ref(false)
 const menuOffset = ref(320)
 const statusBarHeight = ref(20)
-const capsuleBottom = ref(0)
+const listScrollTop = ref(0)
 
 const heroStyle = computed(() => {
-  const top = Math.max(statusBarHeight.value, capsuleBottom.value) + 12
+  // 品牌区在左侧，与右上角胶囊按钮处于同一行，只需避开状态栏
+  const top = statusBarHeight.value + 6
   return { paddingTop: `${top}px` }
 })
 
@@ -71,16 +70,6 @@ function initSafeArea() {
   } catch (e) {
     statusBarHeight.value = 20
   }
-  // #ifdef MP-WEIXIN
-  try {
-    const menu = uni.getMenuButtonBoundingClientRect()
-    if (menu && menu.bottom) {
-      capsuleBottom.value = Number(menu.bottom) || 0
-    }
-  } catch (e) {
-    capsuleBottom.value = 0
-  }
-  // #endif
 }
 
 const filteredDishes = computed(() => {
@@ -113,7 +102,13 @@ const setmealQuantities = computed(() => {
 
 const totalCount = computed(() => cartCount(cart.value))
 const totalPrice = computed(() => cartTotal(cart.value))
-const activeCategory = computed(() => categories.value.find((c) => c.id === activeCategoryId.value))
+const visibleCategories = computed(() =>
+  menuMode.value === 'dish' ? dishCategories.value : setmealCategories.value
+)
+
+const activeCategory = computed(() =>
+  visibleCategories.value.find((c) => c.id === activeCategoryId.value)
+)
 const isOpen = computed(() => shopStatus.value === 1)
 const loggedIn = computed(() => Boolean(appStore.state.token))
 
@@ -160,6 +155,7 @@ function chooseMode(mode: 'dish' | 'setmeal') {
   }
   if (mode === 'dish') loadDishes()
   else loadSetmeals()
+  setTimeout(measureMenu, 60)
 }
 
 async function loadCategories() {
@@ -168,7 +164,6 @@ async function loadCategories() {
     const setmealList = (await catalogApi.categories(2)) || []
     dishCategories.value = dishList.filter((c) => matchesCategory(1, c.name))
     setmealCategories.value = setmealList.filter((c) => matchesCategory(2, c.name))
-    categories.value = [...dishCategories.value, ...setmealCategories.value]
     if (!activeCategoryId.value) {
       const first = menuMode.value === 'dish' ? dishCategories.value[0] : setmealCategories.value[0]
       activeCategoryId.value = first?.id || 0
@@ -241,14 +236,65 @@ async function bootstrap() {
 }
 
 function selectCategory(category: Category) {
+  if (category.id === activeCategoryId.value) return
   activeCategoryId.value = category.id
-  if (matchesCategory(1, category.name)) {
-    menuMode.value = 'dish'
-    loadDishes()
-  } else {
-    menuMode.value = 'setmeal'
-    loadSetmeals()
-  }
+  if (menuMode.value === 'dish') loadDishes()
+  else loadSetmeals()
+  scrollMenuToTop()
+}
+
+let switchingCategory = false
+
+function scrollMenuToTop() {
+  // #ifdef MP-WEIXIN
+  uni
+    .createSelectorQuery()
+    .select('#home-menu')
+    .boundingClientRect()
+    .selectViewport()
+    .scrollOffset()
+    .exec((res: any[]) => {
+      const rect = res?.[0]
+      const offset = res?.[1]
+      if (!rect || !offset) return
+      const top = Math.max(Number(offset.scrollTop || 0) + Number(rect.top || 0) - 8, 0)
+      uni.pageScrollTo({ scrollTop: top, duration: 200 })
+    })
+  // #endif
+
+  // #ifndef MP-WEIXIN
+  listScrollTop.value = Math.max(listScrollTop.value, 1)
+  setTimeout(() => {
+    listScrollTop.value = 0
+  }, 20)
+  // #endif
+}
+
+/**
+ * 当前分类的菜品/套餐滑到底后，自动切到下一个分类。
+ * 小程序是页面级原生滚动（onReachBottom），H5 是内部 scroll-view（scrolltolower）。
+ */
+function nextCategory() {
+  if (switchingCategory || loading.value || menuLoading.value) return
+  if (keyword.value.trim()) return
+  const list = visibleCategories.value
+  if (list.length < 2) return
+  const index = list.findIndex((c) => c.id === activeCategoryId.value)
+  if (index < 0 || index >= list.length - 1) return
+
+  switchingCategory = true
+  activeCategoryId.value = list[index + 1].id
+  const task = menuMode.value === 'dish' ? loadDishes() : loadSetmeals()
+  Promise.resolve(task)
+    .then(() => {
+      // 切换后滚回菜单顶部，避免停在上一分类的列表尾部
+      scrollMenuToTop()
+    })
+    .finally(() => {
+      setTimeout(() => {
+        switchingCategory = false
+      }, 260)
+    })
 }
 
 function requireLogin(options: { auto?: boolean } = {}): boolean {
@@ -413,6 +459,10 @@ onPullDownRefresh(() => {
   bootstrap()
 })
 
+onReachBottom(() => {
+  nextCategory()
+})
+
 onUnload(() => {
   menuObserver?.disconnect()
   menuObserver = null
@@ -433,11 +483,6 @@ onUnload(() => {
             <text class="home__name">{{ SHOP_NAME }}</text>
             <text class="home__tagline">{{ SHOP_TAGLINE }}</text>
           </view>
-        </view>
-        <view class="home__top-actions">
-          <tab-bar-link class="home__avatar" url="/pages/profile/index">
-            <dp-icon :path="ICONS.user" :size="18" />
-          </tab-bar-link>
         </view>
       </view>
 
@@ -510,7 +555,7 @@ onUnload(() => {
     <view id="home-menu" class="home__menu" :style="menuOffset ? { maxHeight: `calc(100vh - ${menuOffset}px)` } : {}">
       <scroll-view class="home__cats" scroll-y :scroll-into-view="`cat-${activeCategoryId}`">
         <view
-          v-for="category in categories"
+          v-for="category in visibleCategories"
           :id="`cat-${category.id}`"
           :key="category.id"
           class="home__cat"
@@ -522,7 +567,12 @@ onUnload(() => {
         <view class="home__cats-pad"></view>
       </scroll-view>
 
-      <scroll-view class="home__list" scroll-y>
+      <scroll-view
+        class="home__list"
+        scroll-y
+        :scroll-top="listScrollTop"
+        @scrolltolower="nextCategory"
+      >
         <view v-if="loading || menuLoading" class="dp-loading">
           <view class="dp-spinner"></view>
           正在加载菜单
@@ -772,24 +822,6 @@ onUnload(() => {
   &__tagline {
     font-size: 21rpx;
     opacity: 0.82;
-  }
-
-  &__top-actions {
-    display: flex;
-    align-items: center;
-    gap: 16rpx;
-  }
-
-  &__avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 68rpx;
-    height: 68rpx;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1rpx solid rgba(255, 255, 255, 0.32);
-    border-radius: 50%;
   }
 
   &__store {
@@ -1456,7 +1488,6 @@ onUnload(() => {
 .home__menu {
   flex: none;
   height: auto;
-  min-height: calc(100vh - 330rpx);
   overflow: visible;
 }
 
@@ -1467,7 +1498,8 @@ onUnload(() => {
 }
 
 .home__cats {
-  padding-bottom: 420rpx;
+  /* 让左侧最后一个分类能滚出购物车悬浮条与底部导航的遮挡区 */
+  padding-bottom: 320rpx;
 }
 
 .home__cats-pad {
@@ -1475,7 +1507,11 @@ onUnload(() => {
 }
 
 .home__list-pad {
-  height: 460rpx;
+  height: 340rpx;
+}
+
+.home__cartbar {
+  bottom: calc(122rpx + env(safe-area-inset-bottom));
 }
 /* #endif */
 

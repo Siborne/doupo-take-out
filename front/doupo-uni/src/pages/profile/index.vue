@@ -163,8 +163,8 @@ onShow(() => {
     display: flex;
     align-items: flex-start;
     gap: 22rpx;
-    min-height: 500rpx;
-    padding: 40rpx 36rpx 60rpx;
+    min-height: 300rpx;
+    padding: 32rpx 36rpx 56rpx;
     overflow: hidden;
     color: #ffffff;
     background: linear-gradient(135deg, #1e40af, $brand 58%, #3b82f6);
@@ -240,14 +240,14 @@ onShow(() => {
   &__body {
     position: relative;
     z-index: 1;
-    padding: 0 28rpx;
-    margin-top: -90rpx;
+    padding: 0 28rpx 24rpx;
+    margin-top: -76rpx;
   }
 
   &__stats {
     display: flex;
     align-items: center;
-    padding: 46rpx 16rpx 30rpx;
+    padding: 32rpx 16rpx 26rpx;
     border: 0;
     box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
   }
@@ -320,7 +320,7 @@ onShow(() => {
     flex-direction: column;
     align-items: center;
     gap: 4rpx;
-    padding: 36rpx 0 16rpx;
+    padding: 28rpx 0 12rpx;
   }
 
   &__brand-name {
@@ -336,7 +336,7 @@ onShow(() => {
 
   &__logout {
     padding: 26rpx;
-    margin: 20rpx 0 30rpx;
+    margin: 18rpx 0 24rpx;
     font-size: 26rpx;
     color: $danger;
     text-align: center;
