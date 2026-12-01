@@ -84,7 +84,15 @@
 | 地址管理 | 新增、编辑、删除、默认地址、三级地区选择 |
 | 个人中心 | 账户状态、门店状态、地址与订单入口、联系商家 |
 
+<p align="center">
+  <img src="images/2.png" alt="功能模块" width="82%" />
+</p>
+
 ## 系统架构
+
+<p align="center">
+  <img src="images/1.png" alt="前后端分离架构" width="78%" />
+</p>
 
 ```text
 管理后台 Web（Vue 2 + Element UI）──┐
@@ -97,6 +105,10 @@
 ```
 
 MySQL、Redis、SeaweedFS、管理员初始化工具与后端由根目录 `docker-compose.yml` 统一编排。首次启动会自动建表、导入演示数据，并生成加盐 MD5 管理员密码。
+
+<p align="center">
+  <img src="images/3.png" alt="技术架构" width="92%" />
+</p>
 
 ## 技术栈
 
