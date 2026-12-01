@@ -62,6 +62,7 @@ doupo:
     access-key-secret: ${doupo.alioss.access-key-secret}
     bucket-name: ${doupo.alioss.bucket-name}
   wechat:
+    mock-enabled: ${DOUPO_WECHAT_MOCK_ENABLED:false}
     appid: ${doupo.wechat.appid}
     secret:  ${doupo.wechat.secret}
     mchid: ${doupo.wechat.mchid}

@@ -9,11 +9,17 @@ export function apiUrl(path: string): string {
 
 export function imageUrl(value?: string | null): string {
   if (!value) return ''
-  if (/^(https?:|data:|blob:|\/\/)/i.test(value)) return value
-  if (value.startsWith('/')) {
-    return `${API_BASE_URL || DEFAULT_BACKEND}${value}`
+  let path = value
+  // 数据库沿用管理端的 /api/common/image/{id}，用户端统一走公开的 /user 图片接口，
+  // 这样直连后端和经过 Nginx 的 /user/ 代理都能正常加载。
+  if (path.startsWith('/api/common/image/')) {
+    path = path.replace('/api/common/image/', '/user/common/image/')
   }
-  return value
+  if (/^(https?:|data:|blob:|\/\/)/i.test(path)) return path
+  if (path.startsWith('/')) {
+    return `${API_BASE_URL || DEFAULT_BACKEND}${path}`
+  }
+  return path
 }
 export const AUTH_TOKEN_KEY = 'doupo-token'
 export const AUTH_USER_KEY = 'doupo-user'

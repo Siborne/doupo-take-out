@@ -31,7 +31,11 @@ public final class InitAdmin {
                     + "&serverTimezone=Asia/Shanghai&useSSL=false"
                     + "&allowPublicKeyRetrieval=true";
     private static final String PASSWORD_PREFIX = "md5$";
-    private static final int MAX_SALT_LENGTH = 27;
+    /**
+     * employee.password 为 varchar(64)，存储格式为
+     * {@code md5$<salt>$<32 位 MD5>}，因此盐最长 26 个字符。
+     */
+    private static final int MAX_SALT_LENGTH = 26;
     private static final int RANDOM_SALT_BYTES = 12;
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Set<String> SUPPORTED_OPTIONS = new HashSet<>(Arrays.asList(
@@ -91,6 +95,7 @@ public final class InitAdmin {
 
             System.out.println("管理员初始化完成: " + username);
             System.out.println("密码已使用 MD5 加盐写入，盐: " + salt);
+            System.out.println("如需更换密码或盐，重新执行本工具即可。");
         } catch (IllegalArgumentException e) {
             System.err.println("参数错误: " + e.getMessage());
             System.err.println();
@@ -239,7 +244,7 @@ public final class InitAdmin {
         System.out.println("  --db-password   数据库密码，未提供时读取环境变量或交互输入");
         System.out.println("  --username      管理员用户名，默认 admin");
         System.out.println("  --password      管理员密码，未提供时读取环境变量或交互输入");
-        System.out.println("  --salt          自定义盐；不传时自动生成随机盐");
+        System.out.println("  --salt          自定义盐（最长 " + MAX_SALT_LENGTH + " 个字符）；不传时自动生成随机盐");
         System.out.println("  --name          管理员姓名，默认 管理员");
         System.out.println("  --phone         手机号，默认 13812312312");
         System.out.println("  --sex           性别，默认 1");

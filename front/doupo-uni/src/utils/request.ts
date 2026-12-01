@@ -72,7 +72,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
 
   // #ifndef H5
   return new Promise<T>((resolve, reject) => {
-    globalThis.uni.request({
+    uni.request({
       url: fullUrl,
       method,
       data: options.data,
@@ -130,5 +130,5 @@ export function errorMessage(error: any): string {
 }
 
 export function hasToken(): boolean {
-  return Boolean(globalThis.uni.getStorageSync(AUTH_TOKEN_KEY) || store.state.token)
+  return Boolean(uni.getStorageSync(AUTH_TOKEN_KEY) || store.state.token)
 }

@@ -26,10 +26,10 @@ async function save() {
     const draft = (store.state as any).checkoutDraft || {}
     await store.dispatch('setOrderDraft', { ...draft, remark: remark.value })
     store.commit('SET_REMARK', remark.value)
-    globalThis.uni.showToast({ title: '备注已保存', icon: 'success' })
-    setTimeout(() => globalThis.uni.navigateBack(), 400)
+    uni.showToast({ title: '备注已保存', icon: 'success' })
+    setTimeout(() => uni.navigateBack(), 400)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     saving.value = false
   }

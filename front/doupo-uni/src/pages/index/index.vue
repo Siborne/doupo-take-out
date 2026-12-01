@@ -56,6 +56,32 @@ const loginModal = ref(false)
 const loginLoading = ref(false)
 const searchFocus = ref(false)
 const menuOffset = ref(320)
+const statusBarHeight = ref(20)
+const capsuleBottom = ref(0)
+
+const heroStyle = computed(() => {
+  const top = Math.max(statusBarHeight.value, capsuleBottom.value) + 12
+  return { paddingTop: `${top}px` }
+})
+
+function initSafeArea() {
+  try {
+    const info: any = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : uni.getSystemInfoSync()
+    statusBarHeight.value = Number(info.statusBarHeight) || 0
+  } catch (e) {
+    statusBarHeight.value = 20
+  }
+  // #ifdef MP-WEIXIN
+  try {
+    const menu = uni.getMenuButtonBoundingClientRect()
+    if (menu && menu.bottom) {
+      capsuleBottom.value = Number(menu.bottom) || 0
+    }
+  } catch (e) {
+    capsuleBottom.value = 0
+  }
+  // #endif
+}
 
 const filteredDishes = computed(() => {
   const q = keyword.value.trim()
@@ -99,7 +125,7 @@ function measureMenu() {
   return
   // #endif
   setTimeout(() => {
-    globalThis.uni
+    uni
       .createSelectorQuery()
       .select('#home-menu')
       .boundingClientRect((rect: any) => {
@@ -114,7 +140,7 @@ function measureMenu() {
 function observeMenu() {
   try {
     menuObserver?.disconnect()
-    menuObserver = globalThis.uni.createIntersectionObserver(undefined as any)
+    menuObserver = uni.createIntersectionObserver(undefined as any)
     menuObserver.relativeToViewport().observe('#home-menu', (res: any) => {
       const top = res?.boundingClientRect?.top
       if (typeof top === 'number' && top > 40) {
@@ -148,7 +174,7 @@ async function loadCategories() {
       activeCategoryId.value = first?.id || 0
     }
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -159,7 +185,7 @@ async function loadDishes() {
     dishes.value = (await catalogApi.dishes(activeCategoryId.value)) || []
   } catch (e) {
     dishes.value = []
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     menuLoading.value = false
   }
@@ -172,7 +198,7 @@ async function loadSetmeals() {
     setmeals.value = (await catalogApi.setmeals(activeCategoryId.value)) || []
   } catch (e) {
     setmeals.value = []
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     menuLoading.value = false
   }
@@ -210,7 +236,7 @@ async function bootstrap() {
   } finally {
     loading.value = false
     refreshing.value = false
-    globalThis.uni.stopPullDownRefresh()
+    uni.stopPullDownRefresh()
   }
 }
 
@@ -228,7 +254,7 @@ function selectCategory(category: Category) {
 function requireLogin(options: { auto?: boolean } = {}): boolean {
   if (loggedIn.value) return true
   if (options.auto) {
-    globalThis.uni.showToast({ title: '请先登录，体验完整点餐流程', icon: 'none' })
+    uni.showToast({ title: '请先登录，体验完整点餐流程', icon: 'none' })
     void doLogin()
   } else {
     loginModal.value = true
@@ -244,10 +270,10 @@ async function doLogin() {
     if (appStore.state.token) {
       loginModal.value = false
       await loadCart()
-      globalThis.uni.showToast({ title: '登录成功', icon: 'success' })
+      uni.showToast({ title: '登录成功', icon: 'success' })
     }
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     loginLoading.value = false
   }
@@ -256,7 +282,7 @@ async function doLogin() {
 async function addItem(query: { dishId?: number; setmealId?: number; dishFlavor?: string }) {
   if (!requireLogin({ auto: true })) return
   if (!isOpen.value) {
-    globalThis.uni.showToast({ title: '店铺已打烊，暂不接单', icon: 'none' })
+    uni.showToast({ title: '店铺已打烊，暂不接单', icon: 'none' })
     return
   }
   adding.value = true
@@ -264,7 +290,7 @@ async function addItem(query: { dishId?: number; setmealId?: number; dishFlavor?
     await cartApi.add(query)
     await loadCart()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     adding.value = false
   }
@@ -276,7 +302,7 @@ async function removeItem(query: { dishId?: number; setmealId?: number; dishFlav
     await cartApi.sub(query)
     await loadCart()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -322,7 +348,7 @@ async function confirmSetmeal() {
 async function clearCart() {
   if (!cart.value.length) return
   const confirmed = await new Promise<boolean>((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '清空购物车',
       content: '确定要移除所有已选商品吗？',
       confirmColor: '#2563eb',
@@ -336,7 +362,7 @@ async function clearCart() {
     cart.value = []
     showCart.value = false
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -344,15 +370,15 @@ function goCheckout() {
   if (!cart.value.length) return
   if (!requireLogin()) return
   showCart.value = false
-  globalThis.uni.navigateTo({ url: '/pages/order/index' })
+  uni.navigateTo({ url: '/pages/order/index' })
 }
 
 function goProfile() {
-  globalThis.uni.redirectTo({ url: '/pages/profile/index' })
+  uni.redirectTo({ url: '/pages/profile/index' })
 }
 
 function callShop() {
-  globalThis.uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
+  uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
 }
 
 function searchSubmit() {
@@ -368,6 +394,7 @@ async function ensureLogin() {
 }
 
 onLoad(async (options) => {
+  initSafeArea()
   if (options?.login === '1') loginModal.value = true
   await ensureLogin()
   await bootstrap()
@@ -394,7 +421,7 @@ onUnload(() => {
 
 <template>
   <view class="page home">
-    <view class="home__hero">
+    <view class="home__hero" :style="heroStyle">
       <view class="home__blob home__blob--one"></view>
       <view class="home__blob home__blob--two"></view>
       <view class="home__topbar">
@@ -674,7 +701,7 @@ onUnload(() => {
 
   &__hero {
     position: relative;
-    padding: calc(24rpx + env(safe-area-inset-top)) 28rpx 22rpx;
+    padding: 0 28rpx 22rpx;
     overflow: hidden;
     color: #ffffff;
     background: linear-gradient(135deg, #1e40af 0%, $brand 55%, #3b82f6 100%);

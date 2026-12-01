@@ -16,7 +16,6 @@ services:
     volumes:
       - doupo-mysql-data:/var/lib/mysql
       - ./database/doupo.sql:/docker-entrypoint-initdb.d/01-doupo.sql:ro
-      - ./deploy/mysql/02-admin-password.sql:/docker-entrypoint-initdb.d/02-admin-password.sql:ro
       - ./deploy/mysql/03-image-table.sql:/docker-entrypoint-initdb.d/03-image-table.sql:ro
       - ./deploy/mysql/04-demo-data.sql:/docker-entrypoint-initdb.d/04-demo-data.sql:ro
     healthcheck:
@@ -25,6 +24,24 @@ services:
       timeout: 5s
       retries: 20
       start_period: 40s
+
+  init-admin:
+    build:
+      context: ./tools/init-admin
+    image: doupo-take-out-init-admin:local
+    container_name: doupo-init-admin
+    restart: "no"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      DOUPO_DB_URL: jdbc:mysql://mysql:3306/doupo_take_out?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+      DOUPO_DB_USERNAME: root
+      DOUPO_DB_PASSWORD: doupo123456
+      DOUPO_ADMIN_USERNAME: ${DOUPO_ADMIN_USERNAME:-admin}
+      DOUPO_ADMIN_PASSWORD: ${DOUPO_ADMIN_PASSWORD:-123456}
+      DOUPO_PASSWORD_SALT: ${DOUPO_PASSWORD_SALT:-}
 
   redis:
     image: redis:7-alpine
@@ -65,6 +82,8 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+      init-admin:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
       seaweedfs:
@@ -98,8 +117,9 @@ services:
       DOUPO_ALIOSS_ACCESS_KEY_SECRET: local-dev
       DOUPO_ALIOSS_BUCKET_NAME: local-dev
 
-      DOUPO_WECHAT_APPID: local-dev
-      DOUPO_WECHAT_SECRET: local-dev
+      DOUPO_WECHAT_APPID: ${DOUPO_WECHAT_APPID:-local-dev}
+      DOUPO_WECHAT_SECRET: ${DOUPO_WECHAT_SECRET:-local-dev}
+      DOUPO_WECHAT_MOCK_ENABLED: ${DOUPO_WECHAT_MOCK_ENABLED:-true}
       DOUPO_WECHAT_MCHID: local-dev
       DOUPO_WECHAT_MCH_SERIAL_NO: local-dev
       DOUPO_WECHAT_PRIVATE_KEY_FILE_PATH: /tmp/wechat-private-key.pem

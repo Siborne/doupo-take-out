@@ -2,9 +2,6 @@
 import { computed } from 'vue'
 import DpIcon from './DpIcon.vue'
 import { ICONS } from '@/utils/icons'
-import { store } from '@/store'
-
-const hasNativeTabBar = store.getters.useNativeTabBar
 
 const props = withDefaults(
   defineProps<{
@@ -23,16 +20,12 @@ const current = computed(() => props.active)
 
 function go(item: (typeof items)[number]) {
   if (item.key === current.value) return
-  if (hasNativeTabBar) {
-    globalThis.uni.switchTab({ url: item.path })
-  } else {
-    globalThis.uni.redirectTo({ url: item.path })
-  }
+  uni.redirectTo({ url: item.path })
 }
 </script>
 
 <template>
-  <view v-if="!hasNativeTabBar" class="tab-bar">
+  <view class="tab-bar">
     <view
       v-for="item in items"
       :key="item.key"

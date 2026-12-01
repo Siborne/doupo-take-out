@@ -22,7 +22,7 @@ async function load() {
   try {
     list.value = (await addressApi.list()) || []
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     loading.value = false
   }
@@ -32,32 +32,32 @@ async function setDefault(item: AddressBook) {
   if (!item.id || item.isDefault === 1) return
   try {
     await addressApi.setDefault(item.id)
-    globalThis.uni.showToast({ title: '已设为默认地址', icon: 'success' })
+    uni.showToast({ title: '已设为默认地址', icon: 'success' })
     await load()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 function choose(item: AddressBook) {
   if (!picking.value || !item.id) return
-  const pages = globalThis.getCurrentPages()
+  const pages = getCurrentPages()
   const prev = pages[pages.length - 2] as any
   if (prev?.$vm) prev.$vm.selectedAddress = item
-  globalThis.uni.navigateBack()
+  uni.navigateBack()
 }
 
 function edit(item: AddressBook) {
-  globalThis.uni.navigateTo({ url: `/pages/addressEdit/index?id=${item.id}` })
+  uni.navigateTo({ url: `/pages/addressEdit/index?id=${item.id}` })
 }
 
 function create() {
-  globalThis.uni.navigateTo({ url: '/pages/addressEdit/index' })
+  uni.navigateTo({ url: '/pages/addressEdit/index' })
 }
 
 async function remove(item: AddressBook) {
   const ok = await new Promise<boolean>((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '删除地址',
       content: '确定要删除这个收货地址吗？',
       confirmColor: '#2563eb',
@@ -70,7 +70,7 @@ async function remove(item: AddressBook) {
     await addressApi.remove(item.id)
     await load()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 

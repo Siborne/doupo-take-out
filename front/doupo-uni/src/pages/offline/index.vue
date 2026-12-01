@@ -4,11 +4,11 @@ import DpIcon from '@/components/DpIcon.vue'
 import { ICONS } from '@/utils/icons'
 
 function retry() {
-  const pages = globalThis.getCurrentPages()
+  const pages = getCurrentPages()
   if (pages.length > 1) {
-    globalThis.uni.navigateBack()
+    uni.navigateBack()
   } else {
-    globalThis.uni.switchTab({ url: '/pages/index/index' })
+    uni.reLaunch({ url: '/pages/index/index' })
   }
 }
 </script>

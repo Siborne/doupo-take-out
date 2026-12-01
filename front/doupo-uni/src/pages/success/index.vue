@@ -24,14 +24,14 @@ onLoad(async (options) => {
 })
 
 function goHome() {
-  globalThis.uni.switchTab({ url: '/pages/index/index' })
+  uni.reLaunch({ url: '/pages/index/index' })
 }
 
 function goOrder() {
   if (orderId.value) {
-    globalThis.uni.redirectTo({ url: `/pages/orderDetails/index?orderId=${orderId.value}` })
+    uni.redirectTo({ url: `/pages/orderDetails/index?orderId=${orderId.value}` })
   } else {
-    globalThis.uni.switchTab({ url: '/pages/orderList/index' })
+    uni.reLaunch({ url: '/pages/orderList/index' })
   }
 }
 </script>

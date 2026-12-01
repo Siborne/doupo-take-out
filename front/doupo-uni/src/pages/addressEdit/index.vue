@@ -69,7 +69,7 @@ async function load() {
       { code: data.districtCode || '', name: data.districtName || '' }
     ].filter((item) => item.name)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -84,7 +84,7 @@ function validate() {
 async function save() {
   const error = validate()
   if (error) {
-    globalThis.uni.showToast({ title: error, icon: 'none' })
+    uni.showToast({ title: error, icon: 'none' })
     return
   }
   if (saving.value) return
@@ -109,10 +109,10 @@ async function save() {
     } else {
       await addressApi.create(payload)
     }
-    globalThis.uni.showToast({ title: '保存成功', icon: 'success' })
-    setTimeout(() => globalThis.uni.navigateBack(), 500)
+    uni.showToast({ title: '保存成功', icon: 'success' })
+    setTimeout(() => uni.navigateBack(), 500)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     saving.value = false
   }
@@ -121,7 +121,7 @@ async function save() {
 async function remove() {
   if (!id.value) return
   const ok = await new Promise<boolean>((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '删除地址',
       content: '确定要删除该地址吗？',
       confirmColor: '#2563eb',
@@ -132,10 +132,10 @@ async function remove() {
   if (!ok) return
   try {
     await addressApi.remove(id.value)
-    globalThis.uni.showToast({ title: '已删除', icon: 'success' })
-    setTimeout(() => globalThis.uni.navigateBack(), 400)
+    uni.showToast({ title: '已删除', icon: 'success' })
+    setTimeout(() => uni.navigateBack(), 400)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 

@@ -17,7 +17,7 @@ export function storageGet<T = any>(key: string): T | null {
 
   // #ifndef H5
   try {
-    const value = globalThis.uni.getStorageSync(key)
+    const value = uni.getStorageSync(key)
     return value === '' || value === undefined ? null : (value as T)
   } catch (e) {
     return null
@@ -39,7 +39,7 @@ export function storageSet<T>(key: string, value: T) {
 
   // #ifndef H5
   try {
-    globalThis.uni.setStorageSync(key, value)
+    uni.setStorageSync(key, value)
   } catch (e) {
     // ignore
   }
@@ -57,7 +57,7 @@ export function storageRemove(key: string) {
 
   // #ifndef H5
   try {
-    globalThis.uni.removeStorageSync(key)
+    uni.removeStorageSync(key)
   } catch (e) {
     // ignore
   }

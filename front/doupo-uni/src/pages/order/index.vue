@@ -120,11 +120,11 @@ async function loadCart() {
   try {
     cart.value = (await cartApi.list()) || []
     if (!cart.value.length) {
-      globalThis.uni.showToast({ title: '购物车为空', icon: 'none' })
-      setTimeout(() => globalThis.uni.navigateBack(), 600)
+      uni.showToast({ title: '购物车为空', icon: 'none' })
+      setTimeout(() => uni.navigateBack(), 600)
     }
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -136,7 +136,7 @@ async function loadAddresses() {
       address.value = addressList.value.find((a) => a.isDefault === 1) || addressList.value[0] || null
     }
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     addressLoading.value = false
   }
@@ -180,7 +180,7 @@ function openAddressPicker() {
 async function createAddress() {
   showAddressSheet.value = false
   syncDraft()
-  globalThis.uni.navigateTo({ url: '/pages/addressEdit/index?from=order' })
+  uni.navigateTo({ url: '/pages/addressEdit/index?from=order' })
 }
 
 function chooseTimeNow() {
@@ -214,7 +214,7 @@ async function addItem(item: CartItem) {
     await cartApi.add(cartQuery(item))
     await loadCart()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -223,17 +223,17 @@ async function removeItem(item: CartItem) {
     await cartApi.sub(cartQuery(item))
     await loadCart()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 async function submitOrder() {
   if (!cart.value.length) {
-    globalThis.uni.showToast({ title: '请先选择菜品', icon: 'none' })
+    uni.showToast({ title: '请先选择菜品', icon: 'none' })
     return
   }
   if (!requireAddress()) {
-    globalThis.uni.showToast({ title: '请先选择收货地址', icon: 'none' })
+    uni.showToast({ title: '请先选择收货地址', icon: 'none' })
     return
   }
   if (submitting.value) return
@@ -252,9 +252,9 @@ async function submitOrder() {
       amount: Number(payable.value.toFixed(2))
     })
     store.dispatch('clearOrderDraft')
-    globalThis.uni.redirectTo({ url: `/pages/pay/index?orderId=${result.id}&orderNumber=${result.orderNumber}` })
+    uni.redirectTo({ url: `/pages/pay/index?orderId=${result.id}&orderNumber=${result.orderNumber}` })
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     submitting.value = false
   }
@@ -262,7 +262,7 @@ async function submitOrder() {
 
 function openRemark() {
   syncDraft()
-  globalThis.uni.navigateTo({ url: `/pages/remark/index?remark=${encodeURIComponent(draft.remark)}` })
+  uni.navigateTo({ url: `/pages/remark/index?remark=${encodeURIComponent(draft.remark)}` })
 }
 
 onLoad(async () => {
@@ -282,7 +282,7 @@ onLoad(async () => {
   loading.value = false
   if (!cart.value.length) {
     setTimeout(() => {
-      globalThis.uni.redirectTo({ url: '/pages/index/index' })
+      uni.redirectTo({ url: '/pages/index/index' })
     }, 600)
   }
 })

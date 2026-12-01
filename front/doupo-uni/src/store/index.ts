@@ -107,16 +107,7 @@ export const store = createStore({
   getters: {
     isLogin: (state) => Boolean(state.token),
     displayName: (state) => state.user?.nickName || '微信用户',
-    displayPhone: (state) => state.user?.phone || '未绑定手机号',
-    // 微信小程序使用原生 tabBar，H5 使用组件内的自定义底栏
-    useNativeTabBar: () => {
-      // #ifdef MP-WEIXIN
-      return true
-      // #endif
-      // #ifndef MP-WEIXIN
-      return false
-      // #endif
-    }
+    displayPhone: (state) => state.user?.phone || '未绑定手机号'
   }
 })
 

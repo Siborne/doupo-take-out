@@ -27,9 +27,9 @@ async function login() {
   store.commit('SET_LOGIN_LOADING', true)
   try {
     await gotoWechatAuthorize()
-    if (store.state.token) globalThis.uni.showToast({ title: '登录成功', icon: 'success' })
+    if (store.state.token) uni.showToast({ title: '登录成功', icon: 'success' })
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     store.commit('SET_LOGIN_LOADING', false)
   }
@@ -41,17 +41,13 @@ function openMenu(menu: (typeof menus)[number]) {
       login()
       return
     }
-    if (menu.url === '/pages/orderList/index') {
-      globalThis.uni.switchTab({ url: menu.url })
-    } else {
-      globalThis.uni.navigateTo({ url: menu.url })
-    }
+    uni.navigateTo({ url: menu.url })
     return
   }
   if (menu.action === 'phone') {
-    globalThis.uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
+    uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
   } else {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '服务说明',
       content: '斗破快送支持在线点餐、微信支付与订单催单。如有疑问，请联系商家服务电话。',
       showCancel: false,
@@ -62,7 +58,7 @@ function openMenu(menu: (typeof menus)[number]) {
 
 async function logout() {
   const ok = await new Promise<boolean>((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '退出登录',
       content: '退出后需要重新授权登录，确定退出吗？',
       confirmColor: '#2563eb',
@@ -76,12 +72,12 @@ async function logout() {
   store.commit('SET_USER', {})
   store.commit('SET_ADDRESS', {})
   store.dispatch('clearOrderDraft').catch?.(() => {})
-  globalThis.uni.showToast({ title: '已退出登录', icon: 'success' })
+  uni.showToast({ title: '已退出登录', icon: 'success' })
 }
 
 onShow(() => {
   restore()
-  globalThis.uni
+  uni
     .request({
       url: `${API_BASE_URL || 'http://localhost:8080'}/user/shop/status`,
       success: (res: any) => {

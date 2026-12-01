@@ -1,24 +1,31 @@
 <script setup lang="ts">
-withDefaults(
+import { computed } from 'vue'
+
+const props = withDefaults(
   defineProps<{
     url: string
-    openType?: 'navigateTo' | 'redirectTo' | 'switchTab' | 'reLaunch'
+    openType?: 'navigateTo' | 'redirectTo' | 'reLaunch'
   }>(),
-  { openType: 'switchTab' }
+  { openType: 'redirectTo' }
 )
+
+const href = computed(() => props.url)
+
+function go() {
+  if (props.openType === 'navigateTo') {
+    uni.navigateTo({ url: href.value })
+  } else if (props.openType === 'reLaunch') {
+    uni.reLaunch({ url: href.value })
+  } else {
+    uni.redirectTo({ url: href.value })
+  }
+}
 </script>
 
 <template>
-  <!-- #ifdef MP-WEIXIN -->
-  <navigator :url="url" :open-type="openType" class="tab-link">
-    <slot></slot>
-  </navigator>
-  <!-- #endif -->
-  <!-- #ifndef MP-WEIXIN -->
-  <view class="tab-link" @tap="globalThis.uni.redirectTo({ url })">
+  <view class="tab-link" @tap="go">
     <slot></slot>
   </view>
-  <!-- #endif -->
 </template>
 
 <style scoped>

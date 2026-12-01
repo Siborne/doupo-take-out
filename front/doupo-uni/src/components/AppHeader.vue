@@ -27,11 +27,11 @@ const statusBarHeight = ref(20)
 const navHeight = ref(44)
 
 function initMetrics() {
-  const system: any = globalThis.uni.getSystemInfoSync()
+  const system: any = uni.getSystemInfoSync()
   statusBarHeight.value = system.statusBarHeight || 0
   // #ifdef MP-WEIXIN
   try {
-    const menu = globalThis.uni.getMenuButtonBoundingClientRect()
+    const menu = uni.getMenuButtonBoundingClientRect()
     if (menu && menu.height) {
       navHeight.value = (menu.top - statusBarHeight.value) * 2 + menu.height
     }
@@ -47,11 +47,11 @@ instance?.proxy?.$nextTick(initMetrics)
 
 function goBack() {
   emit('back')
-  const pages = globalThis.getCurrentPages()
+  const pages = getCurrentPages()
   if (pages.length > 1) {
-    globalThis.uni.navigateBack()
+    uni.navigateBack()
   } else {
-    globalThis.uni.reLaunch({ url: '/pages/index/index' })
+    uni.reLaunch({ url: '/pages/index/index' })
   }
 }
 

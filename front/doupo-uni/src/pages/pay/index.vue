@@ -33,7 +33,7 @@ async function loadOrder() {
     const placedAt = order.value?.orderTime ? new Date(String(order.value.orderTime).replace(/-/g, '/')).getTime() : Date.now()
     paySeconds.value = Math.max(0, Math.floor((placedAt + 15 * 60 * 1000 - Date.now()) / 1000))
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     loading.value = false
   }
@@ -54,11 +54,11 @@ function startTimer() {
 async function confirmPay() {
   if (paying.value) return
   if (timeout.value) {
-    globalThis.uni.showToast({ title: '订单已超时，请重新下单', icon: 'none' })
+    uni.showToast({ title: '订单已超时，请重新下单', icon: 'none' })
     return
   }
   if (!orderNumber.value) {
-    globalThis.uni.showToast({ title: '订单信息缺失', icon: 'none' })
+    uni.showToast({ title: '订单信息缺失', icon: 'none' })
     return
   }
   paying.value = true
@@ -66,26 +66,26 @@ async function confirmPay() {
     await orderApi.payment({ orderNumber: orderNumber.value, payMethod: 1 })
     if (timer) clearInterval(timer)
     timer = null
-    globalThis.uni.showToast({ title: '支付成功', icon: 'success' })
+    uni.showToast({ title: '支付成功', icon: 'success' })
     setTimeout(() => {
-      globalThis.uni.redirectTo({ url: `/pages/success/index?orderId=${orderId.value}` })
+      uni.redirectTo({ url: `/pages/success/index?orderId=${orderId.value}` })
     }, 600)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     paying.value = false
   }
 }
 
 function backToDetail() {
-  globalThis.uni.redirectTo({ url: `/pages/orderDetails/index?orderId=${orderId.value}` })
+  uni.redirectTo({ url: `/pages/orderDetails/index?orderId=${orderId.value}` })
 }
 
 onLoad(async (options) => {
   orderId.value = Number(options?.orderId)
   orderNumber.value = options?.orderNumber || ''
   if (!orderId.value) {
-    globalThis.uni.showToast({ title: '缺少订单参数', icon: 'none' })
+    uni.showToast({ title: '缺少订单参数', icon: 'none' })
     return
   }
   await loadOrder()

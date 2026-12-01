@@ -48,7 +48,7 @@ async function load() {
   try {
     order.value = await orderApi.detail(order.value.id)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     loading.value = false
   }
@@ -69,10 +69,10 @@ async function cancelOrder() {
   if (!ok) return
   try {
     await orderApi.cancel(order.value.id)
-    globalThis.uni.showToast({ title: '订单已取消', icon: 'success' })
+    uni.showToast({ title: '订单已取消', icon: 'success' })
     await load()
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -80,9 +80,9 @@ async function reminder() {
   if (!order.value) return
   try {
     await orderApi.reminder(order.value.id)
-    globalThis.uni.showToast({ title: '已提醒商家', icon: 'success' })
+    uni.showToast({ title: '已提醒商家', icon: 'success' })
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
@@ -90,21 +90,21 @@ async function repeatOrder() {
   if (!order.value) return
   try {
     await orderApi.repeat(order.value.id)
-    globalThis.uni.showToast({ title: '已加入购物车', icon: 'success' })
-    globalThis.uni.switchTab({ url: '/pages/index/index' })
+    uni.showToast({ title: '已加入购物车', icon: 'success' })
+    uni.reLaunch({ url: '/pages/index/index' })
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 function payNow() {
   if (!order.value) return
-  globalThis.uni.navigateTo({ url: `/pages/pay/index?orderId=${order.value.id}&orderNumber=${order.value.number}` })
+  uni.navigateTo({ url: `/pages/pay/index?orderId=${order.value.id}&orderNumber=${order.value.number}` })
 }
 
 function confirmModal(title: string, content: string): Promise<boolean> {
   return new Promise((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title,
       content,
       confirmColor: '#2563eb',
@@ -115,19 +115,19 @@ function confirmModal(title: string, content: string): Promise<boolean> {
 }
 
 function callShop() {
-  globalThis.uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
+  uni.makePhoneCall({ phoneNumber: DEFAULT_PHONE }).catch?.(() => {})
 }
 
 function copyOrderNumber() {
   if (!order.value?.number) return
-  globalThis.uni.setClipboardData({ data: order.value.number })
+  uni.setClipboardData({ data: order.value.number })
 }
 
 onLoad(async (options) => {
   const id = Number(options?.orderId)
   if (!id) {
-    globalThis.uni.showToast({ title: '缺少订单参数', icon: 'none' })
-    setTimeout(() => globalThis.uni.navigateBack(), 600)
+    uni.showToast({ title: '缺少订单参数', icon: 'none' })
+    setTimeout(() => uni.navigateBack(), 600)
     return
   }
   order.value = { id } as OrderSummary

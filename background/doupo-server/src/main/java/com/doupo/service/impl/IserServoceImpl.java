@@ -83,17 +83,45 @@ public class IserServoceImpl implements UserService {
      * @return
      */
     private String getOpenid(String code) {
+        String appid = weChatProperties.getAppid();
+        String secret = weChatProperties.getSecret();
+        if (weChatProperties.isMockEnabled()) {
+            log.warn("已开启本地模拟微信登录（DOUPO_WECHAT_MOCK_ENABLED=true），生产环境必须关闭");
+            return "mock_mp";
+        }
+        if (isPlaceholder(appid) || isPlaceholder(secret)) {
+            throw new LoginFailedException(
+                    "微信登录未配置：请设置 DOUPO_WECHAT_APPID 和 DOUPO_WECHAT_SECRET，"
+                            + "或本地调试时设置 DOUPO_WECHAT_MOCK_ENABLED=true"
+            );
+        }
+
         //调用微信接口服务，获取当前微信用户的openid
         Map<String, String> map = new HashMap<>();
-        map.put("appid", weChatProperties.getAppid());
-        map.put("secret", weChatProperties.getSecret());
+        map.put("appid", appid);
+        map.put("secret", secret);
         map.put("js_code", code);
         map.put("grant_type", "authorization_code");
         String json = HttpClientUtil.doGet(WX_LOGIN_URL, map);
 
         JSONObject jsonObject = JSON.parseObject(json);
         String openid = jsonObject.getString("openid");
+        if (openid == null || openid.isEmpty()) {
+            Integer errcode = jsonObject.getInteger("errcode");
+            String errmsg = jsonObject.getString("errmsg");
+            throw new LoginFailedException(
+                    "微信登录失败"
+                            + (errcode == null ? "" : "（" + errcode + "）")
+                            + "：" + (errmsg == null || errmsg.isEmpty() ? "未获取到 openid" : errmsg)
+            );
+        }
         return openid;
+    }
+
+    private boolean isPlaceholder(String value) {
+        return value == null || value.isEmpty()
+                || "local-dev".equalsIgnoreCase(value)
+                || "changeme".equalsIgnoreCase(value);
     }
 
 }

@@ -46,7 +46,20 @@ if (!existsSync(join(output, 'app.json'))) {
   check(!requestJs.includes('XMLHttpRequest'), '小程序产物不应包含 XMLHttpRequest 调用')
 
   const tabJs = readFileSync(join(output, 'components/TabBarLink.js'), 'utf8')
-  check(tabJs.includes('switchTab'), '小程序 tab 跳转应使用 switchTab')
+  check(
+    tabJs.includes('redirectTo') || tabJs.includes('reLaunch'),
+    '小程序未配置原生 tabBar，页面跳转应使用 redirectTo 或 reLaunch'
+  )
+  check(!tabJs.includes('switchTab'), '小程序未配置原生 tabBar，不应调用 switchTab')
+
+  const navJs = readFileSync(join(output, 'components/BottomNav.js'), 'utf8')
+  check(navJs.includes('redirectTo'), '自定义底部导航应使用 redirectTo 跳转')
+
+  const iconWxml = readFileSync(join(output, 'components/DpIcon.wxml'), 'utf8')
+  check(!iconWxml.includes('<svg'), '小程序不支持 svg 标签，图标应使用 CSS mask 渲染')
+
+  const iconJs = readFileSync(join(output, 'components/DpIcon.js'), 'utf8')
+  check(iconJs.includes('mask-image'), '小程序图标应使用 mask-image 渲染')
 }
 
 const manifest = JSON.parse(readFileSync(join(root, 'src/manifest.json'), 'utf8'))

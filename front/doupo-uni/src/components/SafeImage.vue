@@ -47,6 +47,11 @@ watch(
   background: $surface-alt;
   border-radius: inherit;
 
+  /* #ifdef MP-WEIXIN */
+  width: 100%;
+  height: 100%;
+  /* #endif */
+
   &__img {
     width: 100%;
     height: 100%;

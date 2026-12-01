@@ -16,7 +16,11 @@ import java.util.Base64;
 public final class PasswordUtil {
 
     private static final String PREFIX = "md5$";
-    private static final int MAX_SALT_LENGTH = 27;
+    /**
+     * employee.password 为 varchar(64)，存储格式为
+     * {@code md5$<salt>$<32 位 MD5>}，因此盐最长 26 个字符。
+     */
+    private static final int MAX_SALT_LENGTH = 26;
     private static final int RANDOM_SALT_BYTES = 12;
     private static final SecureRandom RANDOM = new SecureRandom();
 

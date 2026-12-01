@@ -44,10 +44,10 @@ async function load(reset = false) {
     finished.value = orders.value.length >= total.value || records.length < pageSize
     page.value += 1
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   } finally {
     loading.value = false
-    globalThis.uni.stopPullDownRefresh()
+    uni.stopPullDownRefresh()
   }
 }
 
@@ -58,22 +58,22 @@ function switchTab(status: number) {
 }
 
 function openOrder(id: number) {
-  globalThis.uni.navigateTo({ url: `/pages/orderDetails/index?orderId=${id}` })
+  uni.navigateTo({ url: `/pages/orderDetails/index?orderId=${id}` })
 }
 
 async function repeat(id: number) {
   try {
     await orderApi.repeat(id)
-    globalThis.uni.showToast({ title: '已加入购物车', icon: 'success' })
-    setTimeout(() => globalThis.uni.switchTab({ url: '/pages/index/index' }), 500)
+    uni.showToast({ title: '已加入购物车', icon: 'success' })
+    setTimeout(() => uni.reLaunch({ url: '/pages/index/index' }), 500)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 async function cancel(id: number) {
   const ok = await new Promise<boolean>((resolve) => {
-    globalThis.uni.showModal({
+    uni.showModal({
       title: '取消订单',
       content: '确定要取消这笔订单吗？',
       confirmColor: '#2563eb',
@@ -84,28 +84,28 @@ async function cancel(id: number) {
   if (!ok) return
   try {
     await orderApi.cancel(id)
-    globalThis.uni.showToast({ title: '订单已取消', icon: 'success' })
+    uni.showToast({ title: '订单已取消', icon: 'success' })
     load(true)
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 async function reminder(id: number) {
   try {
     await orderApi.reminder(id)
-    globalThis.uni.showToast({ title: '已提醒商家', icon: 'success' })
+    uni.showToast({ title: '已提醒商家', icon: 'success' })
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
   }
 }
 
 function pay(id: number) {
-  globalThis.uni.navigateTo({ url: `/pages/pay/index?orderId=${id}` })
+  uni.navigateTo({ url: `/pages/pay/index?orderId=${id}` })
 }
 
 function goIndex() {
-  globalThis.uni.switchTab({ url: '/pages/index/index' })
+  uni.reLaunch({ url: '/pages/index/index' })
 }
 
 onLoad(() => load(true))

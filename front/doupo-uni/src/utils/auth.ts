@@ -10,7 +10,7 @@ export interface WechatLoginResult {
 function realWxLogin(): Promise<WechatLoginResult> {
   // #ifdef MP-WEIXIN
   return new Promise((resolve, reject) => {
-    globalThis.uni.login({
+    uni.login({
       provider: 'weixin',
       success: (res: any) => resolve({ code: res.code }),
       fail: reject
@@ -80,7 +80,7 @@ export async function h5AutoLogin(): Promise<boolean> {
       return true
     }
   } catch (e) {
-    globalThis.uni.showToast({ title: errorMessage(e), icon: 'none' })
+    uni.showToast({ title: errorMessage(e), icon: 'none' })
     return false
   }
   // #endif
